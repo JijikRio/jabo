@@ -463,24 +463,18 @@ body {
 }
 
 
-/* JABO SINGLE ACCORDION FAQ */
+
+/* JABO FAQ - SMOOTH ACCORDION */
 
 #jabo-faq details {
-  border-bottom: 1px solid rgba(192,132,252,.20);
+  border: 1px solid rgba(192,132,252,.20);
+  border-radius: 12px;
+  background: rgba(255,255,255,.025);
+  padding: 0 19px;
+  overflow: hidden;
 }
 
-/* Hilangkan marker bawaan browser */
 #jabo-faq summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-#jabo-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-/* Judul pertanyaan */
-#jabo-faq details summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -489,10 +483,15 @@ body {
   color: #fff;
   font-weight: 600;
   font-size: 16px;
+  cursor: pointer;
+  list-style: none;
 }
 
-/* IKON PLUS */
-#jabo-faq details summary::after {
+#jabo-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+#jabo-faq summary::after {
   content: "+";
   width: 30px;
   height: 30px;
@@ -504,10 +503,9 @@ body {
   background: rgba(147,51,234,.15);
   color: #d8b4fe;
   font-size: 21px;
-  transition: all .4s ease;
+  transition: transform .4s ease, background .4s ease;
 }
 
-/* IKON MINUS SAAT TERBUKA */
 #jabo-faq details[open] > summary::after {
   content: "−";
   background: linear-gradient(135deg,#9333ea,#ec4899);
@@ -515,72 +513,44 @@ body {
   transform: rotate(180deg);
 }
 
-/* ANIMASI SLIDE */
 #jabo-faq .faq-answer {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transform: translateY(-12px);
-
-  transition:
-    grid-template-rows .7s cubic-bezier(.22,1,.36,1),
-    opacity .6s ease,
-    transform .7s cubic-bezier(.22,1,.36,1);
-}
-
-/* SAAT TERBUKA */
-#jabo-faq details[open] .faq-answer {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ISI JAWABAN */
-#jabo-faq .faq-answer p {
-  min-height: 0;
+  height: 0;
   overflow: hidden;
+  opacity: 0;
+  transition: height .5s cubic-bezier(.22,1,.36,1),
+              opacity .4s ease;
+}
+
+#jabo-faq .faq-answer p {
   margin: 0;
-  padding: 0;
+  padding: 0 40px 20px 0;
   color: #b9adc9;
   font-size: 14px;
   line-height: 1.8;
-  transition: padding .6s ease;
 }
 
-#jabo-faq details[open] .faq-answer p {
-  padding: 0 40px 20px 0;
-}
-
-/* HOVER */
 #jabo-faq summary:hover {
   color: #d8b4fe;
 }
 
-/* RESPONSIVE HP */
 @media(max-width:768px) {
-  #jabo-faq details summary {
+  #jabo-faq summary {
     font-size: 14px;
     padding: 17px 0;
   }
 
   #jabo-faq .faq-answer p {
     font-size: 13px;
-  }
-
-  #jabo-faq details[open] .faq-answer p {
     padding-right: 25px;
   }
 }
 
-/* AKSESIBILITAS */
 @media(prefers-reduced-motion:reduce) {
   #jabo-faq *,
   #jabo-faq *::before {
     transition: none !important;
   }
 }
-
-
   </style>
 </head>
 <body>
@@ -779,24 +749,67 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const items = faq.querySelectorAll("details");
 
-  items.forEach(function(item) {
+  function closeItem(item) {
+    if (!item.open) return;
 
-    item.addEventListener("toggle", function() {
+    const panel = item.querySelector(".faq-answer");
 
-      if (!item.open) return;
+    panel.style.height = panel.scrollHeight + "px";
+    panel.offsetHeight;
 
-      items.forEach(function(other) {
-        if (other !== item && other.open) {
-          other.open = false;
-        }
-      });
+    panel.style.height = "0px";
+    panel.style.opacity = "0";
 
+    panel.addEventListener("transitionend", function handler(event) {
+      if (event.propertyName !== "height") return;
+
+      item.open = false;
+      panel.style.height = "";
+      panel.removeEventListener("transitionend", handler);
     });
+  }
 
+  function openItem(item) {
+    const panel = item.querySelector(".faq-answer");
+
+    item.open = true;
+
+    panel.style.height = "0px";
+    panel.style.opacity = "0";
+    panel.offsetHeight;
+
+    panel.style.height = panel.scrollHeight + "px";
+    panel.style.opacity = "1";
+
+    panel.addEventListener("transitionend", function handler(event) {
+      if (event.propertyName !== "height") return;
+
+      panel.style.height = "auto";
+      panel.removeEventListener("transitionend", handler);
+    });
+  }
+
+  items.forEach(function(item) {
+    const summary = item.querySelector("summary");
+
+    summary.addEventListener("click", function(event) {
+      event.preventDefault();
+
+      if (item.open) {
+        closeItem(item);
+      } else {
+        items.forEach(function(other) {
+          if (other !== item && other.open) {
+            closeItem(other);
+          }
+        });
+
+        openItem(item);
+      }
+    });
   });
 
 });
 </script>
-
 </body>
 </html>
