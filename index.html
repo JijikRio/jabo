@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="IBES membantu bisnis memiliki website dan landing page profesional yang cepat, responsif, dan dirancang untuk menghasilkan pelanggan." />
   <meta name="theme-color" content="#090611" />
-  <title>IBES — Website & Landing Page Profesional</title>
+  <title>JABO | Jasa Bikin Online </title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -463,18 +463,23 @@ body {
 }
 
 
-
-/* JABO FAQ - SMOOTH ACCORDION */
+/* JABO SINGLE ACCORDION FAQ - SMOOTH ANIMATION */
 
 #jabo-faq details {
-  border: 1px solid rgba(192,132,252,.20);
-  border-radius: 12px;
-  background: rgba(255,255,255,.025);
-  padding: 0 19px;
-  overflow: hidden;
+  border-bottom: 1px solid rgba(192,132,252,.20);
 }
 
 #jabo-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+#jabo-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Judul pertanyaan */
+#jabo-faq details summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -483,15 +488,10 @@ body {
   color: #fff;
   font-weight: 600;
   font-size: 16px;
-  cursor: pointer;
-  list-style: none;
 }
 
-#jabo-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-#jabo-faq summary::after {
+/* Ikon plus */
+#jabo-faq details summary::after {
   content: "+";
   width: 30px;
   height: 30px;
@@ -503,9 +503,10 @@ body {
   background: rgba(147,51,234,.15);
   color: #d8b4fe;
   font-size: 21px;
-  transition: transform .4s ease, background .4s ease;
+  transition: transform .45s ease, background .45s ease;
 }
 
+/* Ikon minus saat terbuka */
 #jabo-faq details[open] > summary::after {
   content: "−";
   background: linear-gradient(135deg,#9333ea,#ec4899);
@@ -513,44 +514,76 @@ body {
   transform: rotate(180deg);
 }
 
+/* Animasi buka dan tutup */
 #jabo-faq .faq-answer {
-  height: 0;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 0fr;
   opacity: 0;
-  transition: height .5s cubic-bezier(.22,1,.36,1),
-              opacity .4s ease;
+  transform: translateY(-8px);
+  transition:
+    grid-template-rows .55s cubic-bezier(.22,1,.36,1),
+    opacity .4s ease,
+    transform .55s cubic-bezier(.22,1,.36,1);
 }
 
+#jabo-faq details[open] .faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tetap terbuka selama animasi tutup berlangsung */
+#jabo-faq details.is-closing .faq-answer {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+/* Isi jawaban */
 #jabo-faq .faq-answer p {
+  min-height: 0;
+  overflow: hidden;
   margin: 0;
-  padding: 0 40px 20px 0;
+  padding: 0 40px 0 0;
   color: #b9adc9;
   font-size: 14px;
   line-height: 1.8;
+  transition: padding .45s ease;
 }
 
+#jabo-faq details[open]:not(.is-closing) .faq-answer p {
+  padding-bottom: 20px;
+}
+
+/* Hover */
 #jabo-faq summary:hover {
   color: #d8b4fe;
 }
 
+/* Tampilan HP */
 @media(max-width:768px) {
-  #jabo-faq summary {
+  #jabo-faq details summary {
     font-size: 14px;
     padding: 17px 0;
   }
 
   #jabo-faq .faq-answer p {
     font-size: 13px;
+  }
+
+  #jabo-faq details[open]:not(.is-closing) .faq-answer p {
     padding-right: 25px;
   }
 }
 
+/* Aksesibilitas */
 @media(prefers-reduced-motion:reduce) {
   #jabo-faq *,
   #jabo-faq *::before {
     transition: none !important;
   }
 }
+
   </style>
 </head>
 <body>
@@ -699,8 +732,8 @@ body {
     // Ganti nomor berikut dengan nomor WhatsApp bisnis Anda.
     // Gunakan format internasional tanpa tanda +, spasi, atau strip. Contoh: 6281234567890
     const CONFIG = {
-      whatsapp: "6281234567890",
-      brand: "IBES"
+      whatsapp: "6282111806456",
+      brand: "JABO"
     };
     // =======================================================
 
@@ -747,46 +780,37 @@ document.addEventListener("DOMContentLoaded", function () {
   const faq = document.getElementById("jabo-faq");
   if (!faq) return;
 
-  const items = faq.querySelectorAll("details");
+  const items = Array.from(faq.querySelectorAll("details"));
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function closeItem(item) {
     if (!item.open) return;
 
+    if (reduceMotion) {
+      item.open = false;
+      item.classList.remove("is-closing");
+      return;
+    }
+
+    item.classList.add("is-closing");
     const panel = item.querySelector(".faq-answer");
 
-    panel.style.height = panel.scrollHeight + "px";
-    panel.offsetHeight;
+    function finishClose(event) {
+      if (event.target !== panel || event.propertyName !== "grid-template-rows") return;
+      panel.removeEventListener("transitionend", finishClose);
 
-    panel.style.height = "0px";
-    panel.style.opacity = "0";
+      if (item.classList.contains("is-closing")) {
+        item.open = false;
+        item.classList.remove("is-closing");
+      }
+    }
 
-    panel.addEventListener("transitionend", function handler(event) {
-      if (event.propertyName !== "height") return;
-
-      item.open = false;
-      panel.style.height = "";
-      panel.removeEventListener("transitionend", handler);
-    });
+    panel.addEventListener("transitionend", finishClose);
   }
 
   function openItem(item) {
-    const panel = item.querySelector(".faq-answer");
-
+    item.classList.remove("is-closing");
     item.open = true;
-
-    panel.style.height = "0px";
-    panel.style.opacity = "0";
-    panel.offsetHeight;
-
-    panel.style.height = panel.scrollHeight + "px";
-    panel.style.opacity = "1";
-
-    panel.addEventListener("transitionend", function handler(event) {
-      if (event.propertyName !== "height") return;
-
-      panel.style.height = "auto";
-      panel.removeEventListener("transitionend", handler);
-    });
   }
 
   items.forEach(function(item) {
@@ -795,21 +819,28 @@ document.addEventListener("DOMContentLoaded", function () {
     summary.addEventListener("click", function(event) {
       event.preventDefault();
 
-      if (item.open) {
+      if (item.open && !item.classList.contains("is-closing")) {
         closeItem(item);
-      } else {
-        items.forEach(function(other) {
-          if (other !== item && other.open) {
-            closeItem(other);
-          }
-        });
-
-        openItem(item);
+        return;
       }
+
+      if (item.classList.contains("is-closing")) {
+        item.classList.remove("is-closing");
+        return;
+      }
+
+      items.forEach(function(other) {
+        if (other !== item && other.open) {
+          closeItem(other);
+        }
+      });
+
+      openItem(item);
     });
   });
 
 });
 </script>
+
 </body>
 </html>
