@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="JABO membantu bisnis memiliki website dan landing page profesional yang cepat, responsif, dan dirancang untuk menghasilkan pelanggan." />
+  <meta name="description" content="IBES membantu bisnis memiliki website dan landing page profesional yang cepat, responsif, dan dirancang untuk menghasilkan pelanggan." />
   <meta name="theme-color" content="#090611" />
-  <title>JABO — Website & Landing Page Profesional</title>
+  <title>IBES — Website & Landing Page Profesional</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -462,6 +462,125 @@ body {
   }
 }
 
+
+/* JABO SINGLE ACCORDION FAQ */
+
+#jabo-faq details {
+  border-bottom: 1px solid rgba(192,132,252,.20);
+}
+
+/* Hilangkan marker bawaan browser */
+#jabo-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+#jabo-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Judul pertanyaan */
+#jabo-faq details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 20px 0;
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* IKON PLUS */
+#jabo-faq details summary::after {
+  content: "+";
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(192,132,252,.4);
+  border-radius: 50%;
+  background: rgba(147,51,234,.15);
+  color: #d8b4fe;
+  font-size: 21px;
+  transition: all .4s ease;
+}
+
+/* IKON MINUS SAAT TERBUKA */
+#jabo-faq details[open] > summary::after {
+  content: "−";
+  background: linear-gradient(135deg,#9333ea,#ec4899);
+  color: #fff;
+  transform: rotate(180deg);
+}
+
+/* ANIMASI SLIDE */
+#jabo-faq .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-12px);
+
+  transition:
+    grid-template-rows .7s cubic-bezier(.22,1,.36,1),
+    opacity .6s ease,
+    transform .7s cubic-bezier(.22,1,.36,1);
+}
+
+/* SAAT TERBUKA */
+#jabo-faq details[open] .faq-answer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ISI JAWABAN */
+#jabo-faq .faq-answer p {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  color: #b9adc9;
+  font-size: 14px;
+  line-height: 1.8;
+  transition: padding .6s ease;
+}
+
+#jabo-faq details[open] .faq-answer p {
+  padding: 0 40px 20px 0;
+}
+
+/* HOVER */
+#jabo-faq summary:hover {
+  color: #d8b4fe;
+}
+
+/* RESPONSIVE HP */
+@media(max-width:768px) {
+  #jabo-faq details summary {
+    font-size: 14px;
+    padding: 17px 0;
+  }
+
+  #jabo-faq .faq-answer p {
+    font-size: 13px;
+  }
+
+  #jabo-faq details[open] .faq-answer p {
+    padding-right: 25px;
+  }
+}
+
+/* AKSESIBILITAS */
+@media(prefers-reduced-motion:reduce) {
+  #jabo-faq *,
+  #jabo-faq *::before {
+    transition: none !important;
+  }
+}
+
+
   </style>
 </head>
 <body>
@@ -550,14 +669,54 @@ body {
       </div><p class="price-disclaimer">Harga di atas merupakan harga awal untuk ilustrasi penawaran dan perlu Anda konfirmasi sebelum website dipublikasikan.</p>
     </div></section>
 
-    <section class="section" id="faq" style="background:#ffffff03;border-block:1px solid var(--line)"><div class="container"><div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Ada yang Ingin <span class="gradient-text">Ditanyakan?</span></h2><p>Beberapa hal yang sering ditanyakan sebelum memulai pembuatan website.</p></div><div class="faq reveal">
-      <details><summary>Apakah website bisa dibuka melalui HP?</summary><p>Ya. Website dirancang responsif agar tampil menyesuaikan ukuran layar HP, tablet, dan desktop.</p></details>
-      <details><summary>Apakah saya harus menyiapkan domain dan hosting?</summary><p>Kebutuhan domain dan hosting dapat dibicarakan saat konsultasi. Biaya serta kepemilikannya akan dijelaskan terpisah dalam penawaran.</p></details>
-      <details><summary>Berapa lama proses pembuatan website?</summary><p>Waktu pengerjaan bergantung pada jumlah halaman, fitur, kesiapan materi, dan kecepatan proses revisi. Estimasi akan disampaikan sebelum pengerjaan dimulai.</p></details>
-      <details><summary>Apakah saya bisa meminta revisi?</summary><p>Bisa. Jumlah dan cakupan revisi mengikuti paket atau kesepakatan kerja yang disetujui di awal.</p></details>
-      <details><summary>Apakah website bisa dikembangkan lagi?</summary><p>Bisa. Pengembangan lanjutan dapat direncanakan sesuai kebutuhan dan kompatibilitas teknologi yang digunakan.</p></details>
-      <details><summary>Bagaimana cara memulai pemesanan?</summary><p>Klik tombol konsultasi WhatsApp, ceritakan kebutuhan Anda, lalu tim IBES akan membantu membahas solusi dan penawaran yang sesuai.</p></details>
-    </div></div></section>
+    <section class="section" id="faq" style="background:#ffffff03;border-block:1px solid var(--line)"><div class="container"><div class="section-head reveal"><span class="eyebrow">FAQ</span><h2>Ada yang Ingin <span class="gradient-text">Ditanyakan?</span></h2><p>Beberapa hal yang sering ditanyakan sebelum memulai pembuatan website.</p></div>
+
+<div class="faq reveal" id="jabo-faq">
+
+  <details>
+    <summary>Apakah website bisa dibuka melalui HP?</summary>
+    <div class="faq-answer">
+      <p>Ya. Website dirancang responsif agar tampil menyesuaikan ukuran layar HP, tablet, dan desktop.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Apakah saya harus menyiapkan domain dan hosting?</summary>
+    <div class="faq-answer">
+      <p>Kebutuhan domain dan hosting dapat dibicarakan saat konsultasi. Biaya serta kepemilikannya akan dijelaskan terpisah dalam penawaran.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Berapa lama proses pembuatan website?</summary>
+    <div class="faq-answer">
+      <p>Waktu pengerjaan bergantung pada jumlah halaman, fitur, kesiapan materi, dan kecepatan proses revisi. Estimasi akan disampaikan sebelum pengerjaan dimulai.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Apakah saya bisa meminta revisi?</summary>
+    <div class="faq-answer">
+      <p>Bisa. Jumlah dan cakupan revisi mengikuti paket atau kesepakatan kerja yang disetujui di awal.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Apakah website bisa dikembangkan lagi?</summary>
+    <div class="faq-answer">
+      <p>Bisa. Pengembangan lanjutan dapat direncanakan sesuai kebutuhan dan kompatibilitas teknologi yang digunakan.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Bagaimana cara memulai pemesanan?</summary>
+    <div class="faq-answer">
+      <p>Klik tombol konsultasi WhatsApp, ceritakan kebutuhan Anda, lalu tim IBES akan membantu membahas solusi dan penawaran yang sesuai.</p>
+    </div>
+  </details>
+
+</div>
+</div></section>
 
     <section class="section" id="kontak"><div class="container"><div class="final-cta reveal"><span class="eyebrow">Let's build your digital presence</span><h2>Siap Membuat Bisnis Anda <span class="gradient-text">Tampil Lebih Profesional?</span></h2><p>Ceritakan kebutuhan website Anda. Kami bantu arahkan jenis website, fitur, dan konsep yang paling sesuai dengan tujuan bisnis.</p><a class="btn btn-primary wa-link" href="#kontak">Mulai Konsultasi via WhatsApp ↗</a></div></div></section>
   </main>
@@ -611,5 +770,31 @@ body {
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const faq = document.getElementById("jabo-faq");
+  if (!faq) return;
+
+  const items = faq.querySelectorAll("details");
+
+  items.forEach(function(item) {
+
+    item.addEventListener("toggle", function() {
+
+      if (!item.open) return;
+
+      items.forEach(function(other) {
+        if (other !== item && other.open) {
+          other.open = false;
+        }
+      });
+
+    });
+
+  });
+
+});
+</script>
 </body>
 </html>
