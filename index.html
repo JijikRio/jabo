@@ -1091,6 +1091,166 @@ body {
   .portfolio-float-card { animation: none !important; }
 }
 
+
+/* JABO MOBILE HOTFIX — responsive preview, counter visibility, sticky WhatsApp.
+   Isolated CSS overrides only. All existing JavaScript and counter logic are preserved. */
+@media (max-width: 680px) {
+  /* Preview modal: image-focused layout on phones */
+  .portfolio-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    box-sizing: border-box !important;
+    padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom)) !important;
+    overflow: hidden !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .portfolio-modal-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    overflow: auto !important;
+    overscroll-behavior: contain !important;
+    padding: 12px !important;
+    padding-top: 52px !important;
+    border-radius: 16px !important;
+  }
+  .portfolio-modal-heading {
+    display: none !important;
+  }
+  .portfolio-modal-preview {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 72dvh !important;
+    height: auto !important;
+    overflow: auto !important;
+    border-radius: 10px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+  }
+  .portfolio-modal-preview img {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 72dvh !important;
+    object-fit: contain !important;
+    object-position: top center !important;
+    margin: 0 auto !important;
+  }
+  .portfolio-modal-close {
+    position: absolute !important;
+    z-index: 5 !important;
+    top: 9px !important;
+    right: 9px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .portfolio-modal-actions {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-top: 10px !important;
+  }
+  .portfolio-modal-actions .btn {
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    padding: 11px 8px !important;
+    font-size: 12px !important;
+    text-align: center !important;
+  }
+
+  /* Keep the visitor counter positioned on the book when it opens on touch screens. */
+  .astronaut-hero {
+    position: relative !important;
+    width: 100% !important;
+    overflow: visible !important;
+    container-type: inline-size !important;
+  }
+  .astronaut-stage {
+    position: relative !important;
+    display: block !important;
+    width: min(100%, 440px) !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    touch-action: manipulation !important;
+  }
+  .diary-spread {
+    position: absolute !important;
+    z-index: 8 !important;
+    left: 39% !important;
+    top: 46.2% !important;
+    width: 38% !important;
+    height: 24% !important;
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .astronaut-hero.is-open .diary-spread {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .diary-page { min-width: 0 !important; }
+  .diary-number { white-space: nowrap !important; }
+
+  /* WhatsApp sticky: constrain the entire fixed bar to the phone viewport. */
+  .mobile-cta {
+    position: fixed !important;
+    z-index: 999 !important;
+    left: max(10px, env(safe-area-inset-left)) !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .mobile-cta,
+  .mobile-cta * {
+    box-sizing: border-box !important;
+  }
+  .mobile-cta .wa-link {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    text-align: center !important;
+    line-height: 1.25 !important;
+    padding: 13px 10px !important;
+    font-size: clamp(12px, 3.8vw, 15px) !important;
+  }
+
+  /* Reserve space so the fixed WhatsApp bar does not cover the footer/content. */
+  body { padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+}
+
+@media (max-width: 390px) {
+  .portfolio-modal-panel { padding: 9px !important; padding-top: 50px !important; }
+  .portfolio-modal-preview,
+  .portfolio-modal-preview img { max-height: 68dvh !important; }
+  .mobile-cta { left: 8px !important; right: 8px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-modal-panel { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
