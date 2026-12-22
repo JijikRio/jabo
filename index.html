@@ -653,24 +653,29 @@ body {
   transition:opacity .3s ease, transform .3s ease;
 }
 .astronaut-hero.is-open .astronaut-hint{opacity:0;transform:translate(-50%,8px)}
-/* Isi diary muncul tepat di atas halaman buku saat astronaut membuka diary */
+/* DIARY COUNTER — posisi dan ukuran mengikuti bidang buku pada gambar */
+.astronaut-hero{
+  container-type:inline-size;
+}
 .diary-spread{
   position:absolute;
   z-index:5;
-  left:35.5%;
-  top:63.5%;
-  width:57%;
-  height:19.5%;
+  /* Area overlay dipersempit agar tepat mengikuti dua halaman buku */
+  left:39%;
+  top:46.2%;
+  width:38%;
+  height:24%;
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:3%;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:3.5%;
   align-items:center;
-  padding:2.2% 3.2%;
+  padding:3.5% 4.5% 4.5%;
   color:#53351f;
   opacity:0;
   visibility:hidden;
-  transform:translateY(9px) scale(.97);
-  transition:opacity .45s ease,transform .55s cubic-bezier(.2,.8,.2,1),visibility .45s;
+  transform:translateY(7px) scale(.985);
+  transform-origin:center;
+  transition:opacity .4s ease,transform .5s cubic-bezier(.2,.8,.2,1),visibility .4s;
   pointer-events:none;
 }
 .astronaut-hero.is-open .diary-spread{
@@ -678,15 +683,82 @@ body {
   visibility:visible;
   transform:translateY(0) scale(1);
 }
-.diary-page{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.diary-kicker{font:800 clamp(5px,.72vw,9px)/1.1 'DM Sans',sans-serif;letter-spacing:.08em;color:#79502e;text-transform:uppercase}
-.diary-number{font:700 clamp(16px,2.6vw,31px)/1 'Space Grotesk',sans-serif;color:#3f291d;letter-spacing:-.05em;text-shadow:0 1px rgba(255,255,255,.55)}
-.diary-label{font:800 clamp(5px,.68vw,8px)/1.1 'DM Sans',sans-serif;letter-spacing:.11em;color:#79502e}
-.diary-thanks{font:700 clamp(7px,1.05vw,13px)/1.25 'Space Grotesk',sans-serif;color:#4d3021;text-wrap:balance}
-.diary-subtext{font:500 clamp(5px,.65vw,8px)/1.2 'DM Sans',sans-serif;color:#876342}
-.diary-loading{display:inline-flex;align-items:center;justify-content:center;width:clamp(17px,2.3vw,27px);height:clamp(17px,2.3vw,27px);border:2px solid rgba(121,80,46,.2);border-top-color:#9a5c2b;border-radius:50%;animation:diarySpin .75s linear infinite}
+.diary-page{
+  min-width:0;
+  height:100%;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(2px, .55cqw, 5px);
+  padding:0 2%;
+  overflow:hidden;
+}
+.diary-page-left{transform:rotate(7deg);}
+.diary-page-right{transform:rotate(-7deg);}
+.diary-kicker{
+  display:block;
+  max-width:100%;
+  font:800 clamp(7px,1.75cqw,11px)/1.12 'DM Sans',sans-serif;
+  letter-spacing:.025em;
+  color:#79502e;
+  text-transform:uppercase;
+  text-wrap:balance;
+}
+.diary-number{
+  display:block;
+  max-width:100%;
+  font:700 clamp(22px,5.4cqw,36px)/.98 'Space Grotesk',sans-serif;
+  color:#3f291d;
+  letter-spacing:-.055em;
+  white-space:nowrap;
+  text-shadow:0 1px rgba(255,255,255,.65);
+}
+.diary-label{
+  display:block;
+  max-width:100%;
+  font:800 clamp(7px,1.55cqw,10px)/1.1 'DM Sans',sans-serif;
+  letter-spacing:.045em;
+  color:#79502e;
+}
+.diary-thanks{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:100%;
+  font:700 clamp(7.5px,1.55cqw,11px)/1.16 'Space Grotesk',sans-serif;
+  color:#4d3021;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:normal;
+}
+.diary-subtext{
+  display:block;
+  max-width:100%;
+  font:500 clamp(7px,1.35cqw,9px)/1.2 'DM Sans',sans-serif;
+  color:#876342;
+  text-wrap:balance;
+}
+.diary-loading{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:clamp(17px,3.3cqw,27px);
+  height:clamp(17px,3.3cqw,27px);
+  border:2px solid rgba(121,80,46,.2);
+  border-top-color:#9a5c2b;
+  border-radius:50%;
+  animation:diarySpin .75s linear infinite;
+}
 .diary-spread.is-loaded .diary-loading{display:none}
-.diary-spread.is-error .diary-number{font-size:clamp(8px,1vw,12px);letter-spacing:0}
+.diary-spread.is-error .diary-number{
+  font-size:clamp(9px,1.7cqw,12px);
+  letter-spacing:0;
+  white-space:normal;
+}
 @keyframes diarySpin{to{transform:rotate(360deg)}}
 @keyframes astronautDrift{
   0%,100%{transform:translate3d(0,0,0) rotate(-.4deg)}
@@ -699,12 +771,21 @@ body {
 @media(max-width:768px){
   .astronaut-hero{min-height:0;margin:12px 0 0;padding:0 0 62px}
   .astronaut-stage{width:min(100%,440px);animation-duration:8s}
-  .diary-spread{left:35.5%;top:63.5%;width:57%;height:19.5%;gap:2%;padding:1.5% 2.5%}
-  .diary-kicker{font-size:clamp(4px,1.35vw,7px)}
-  .diary-number{font-size:clamp(14px,4.4vw,24px)}
-  .diary-label{font-size:clamp(4px,1.2vw,7px)}
-  .diary-thanks{font-size:clamp(6px,1.8vw,10px)}
-  .diary-subtext{font-size:clamp(4px,1.15vw,6px)}
+  .diary-spread{
+    /* Pertahankan koordinat buku yang sama pada tampilan ponsel */
+    left:39%;
+    top:46.2%;
+    width:38%;
+    height:24%;
+    gap:3.5%;
+    padding:3.5% 4.5% 4.5%;
+  }
+  .diary-page{gap:clamp(2px,.5cqw,4px);padding:0 1.5%}
+  .diary-kicker{font-size:clamp(7px,1.75cqw,10px);letter-spacing:.015em}
+  .diary-number{font-size:clamp(22px,5.4cqw,32px)}
+  .diary-label{font-size:clamp(7px,1.5cqw,9px);letter-spacing:.025em}
+  .diary-thanks{font-size:clamp(7.5px,1.55cqw,10px);line-height:1.16}
+  .diary-subtext{font-size:clamp(7px,1.35cqw,9px)}
   .astronaut-hint{bottom:5%;font-size:8px;padding:7px 11px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -769,7 +850,7 @@ body {
         <span class="diary-label">WEBSITE VIEWS</span>
       </div>
       <div class="diary-page diary-page-right">
-        <span class="diary-thanks">Terima kasih telah Membuka Diary JABO</span>
+        <span class="diary-thanks"><span>Terima kasih</span><span>telah Membuka</span><span>Diary JABO</span></span>
         <span class="diary-subtext">Your visit means a lot to us.</span>
       </div>
     </div>
@@ -994,7 +1075,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const countOutput = document.getElementById("visitorCount");
   if (!hero || !toggle || !counterBox || !countOutput) return;
 
-  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxcWpFF01nZDrjFKTTQoU7X8yziwMqxshGbGzX1GS4wZkUFw6_XHtr4Wbxtw6TdxV2Z0g/exec";
+  const APPS_SCRIPT_URL = "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
   const VISITOR_ID_KEY = "jabo_global_visitor_id_v1";
   const LAST_VISIT_KEY = "jabo_global_last_counted_at_v1";
   const COUNT_COOLDOWN_MS = 30 * 60 * 1000;
