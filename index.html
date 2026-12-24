@@ -1667,6 +1667,38 @@ body {
     padding: 20px 16px;
   }
 }
+
+/* === Interactive Service Cards (#layanan) === */
+.cards .card-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  cursor: pointer;
+}
+.cards .card-link:hover,
+.cards .card-link:focus-visible {
+  border-color: rgba(192, 132, 252, 0.58);
+  box-shadow: 0 14px 36px rgba(147, 51, 234, 0.16);
+  outline: none;
+}
+.cards .card-link p {
+  flex: 1;
+}
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #dfbdff;
+  transition: transform .2s ease, color .2s ease;
+}
+.cards .card-link:hover .card-cta {
+  color: #f5d0fe;
+  transform: translateX(3px);
+}
 </style>
 </head>
 <body>
@@ -1736,12 +1768,12 @@ body {
 
     <section class="section" id="layanan"><div class="container"><div class="section-head reveal"><span class="eyebrow">Layanan JABO</span><h2>Kami Partner untuk <span class="gradient-text">Kebutuhan Bisnis</span> Anda.</h2><p>Pilih solusi yang sesuai dengan tujuan bisnis. Mulai dari memperkenalkan perusahaan hingga membuat landing page yang fokus menghasilkan prospek.</p></div>
       <div class="cards">
-        <article class="card reveal"><div class="icon-box">▣</div><h3>Company Profile</h3><p>Tampilkan profil, layanan, proyek, dan kredibilitas perusahaan dalam website yang rapi dan profesional.</p></article>
-        <article class="card reveal"><div class="icon-box">↗</div><h3>Landing Page Penjualan</h3><p>Halaman promosi dengan alur informasi, penawaran, dan CTA yang diarahkan untuk menghasilkan prospek.</p></article>
-        <article class="card reveal"><div class="icon-box">◇</div><h3>Website Katalog</h3><p>Susun produk atau layanan agar mudah dijelajahi calon pelanggan, lengkap dengan tombol konsultasi atau pemesanan.</p></article>
-        <article class="card reveal"><div class="icon-box">⌘</div><h3>Website Personal Brand</h3><p>Bangun reputasi profesional untuk konsultan, praktisi, kreator, maupun pemilik bisnis.</p></article>
-        <article class="card reveal"><div class="icon-box">▤</div><h3>Website Properti & Proyek</h3><p>Presentasikan proyek, unit, spesifikasi, galeri, dan informasi pemasaran secara terstruktur.</p></article>
-        <article class="card reveal"><div class="icon-box">⚙</div><h3>Maintenance & Update</h3><p>Bantuan pembaruan konten dan pengembangan lanjutan sesuai ruang lingkup layanan yang disepakati.</p></article>
+        <a class="card card-link wa-link reveal" href="#kontak" data-plan="Company Profile"><div class="icon-box">▣</div><h3>Company Profile</h3><p>Tampilkan profil, layanan, proyek, dan kredibilitas perusahaan dalam website yang rapi dan profesional.</p><span class="card-cta">Tanyakan layanan ↗</span></a>
+        <a class="card card-link wa-link reveal" href="#kontak" data-plan="Landing Page Penjualan"><div class="icon-box">↗</div><h3>Landing Page Penjualan</h3><p>Halaman promosi dengan alur informasi, penawaran, dan CTA yang diarahkan untuk menghasilkan prospek.</p><span class="card-cta">Tanyakan layanan ↗</span></a>
+        <a class="card card-link wa-link reveal" href="#kontak" data-plan="Website Katalog"><div class="icon-box">◇</div><h3>Website Katalog</h3><p>Susun produk atau layanan agar mudah dijelajahi calon pelanggan, lengkap dengan tombol konsultasi atau pemesanan.</p><span class="card-cta">Tanyakan layanan ↗</span></a>
+        <a class="card card-link wa-link reveal" href="#kontak" data-plan="Website Personal Brand"><div class="icon-box">⌘</div><h3>Website Personal Brand</h3><p>Bangun reputasi profesional untuk konsultan, praktisi, kreator, maupun pemilik bisnis.</p><span class="card-cta">Tanyakan layanan ↗</span></a>
+        <a class="card card-link wa-link reveal" href="#kontak" data-plan="Website Properti &amp; Proyek"><div class="icon-box">▤</div><h3>Website Properti &amp; Proyek</h3><p>Presentasikan proyek, unit, spesifikasi, galeri, dan informasi pemasaran secara terstruktur.</p><span class="card-cta">Tanyakan layanan ↗</span></a>
+        <a class="card card-link reveal" href="#jabo-care"><div class="icon-box">⚙</div><h3>Maintenance &amp; Update</h3><p>Bantuan pembaruan konten dan pengembangan lanjutan sesuai ruang lingkup layanan yang disepakati.</p><span class="card-cta">Lihat paket JABO Care ↓</span></a>
       </div>
     </div></section>
 
