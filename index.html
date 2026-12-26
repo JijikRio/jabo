@@ -1699,6 +1699,537 @@ body {
   color: #f5d0fe;
   transform: translateX(3px);
 }
+
+/* ====== JABO KONTAK SECTION (2-Column Info + WA Form) ====== */
+.contact-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 40px;
+  border-radius: 28px;
+  background: linear-gradient(155deg, rgba(24, 17, 46, .88), rgba(13, 10, 26, .92));
+  border: 1px solid rgba(192, 132, 252, .24);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .07);
+  overflow: hidden;
+}
+.contact-shell::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto auto -18%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, .22), transparent 68%);
+  pointer-events: none;
+}
+.contact-info-col, .contact-form-col {
+  position: relative;
+  z-index: 1;
+}
+.contact-info-col h2 {
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.15;
+  margin: 12px 0 14px;
+  letter-spacing: -.02em;
+}
+.contact-lead {
+  color: rgba(226, 232, 240, .82);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 26px;
+  max-width: 460px;
+}
+.contact-list {
+  display: grid;
+  gap: 14px;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(255, 255, 255, .08);
+  text-decoration: none;
+  color: inherit;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+a.contact-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(192, 132, 252, .48);
+  background: rgba(168, 85, 247, .09);
+}
+.contact-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(168, 85, 247, .28), rgba(56, 189, 248, .18));
+  border: 1px solid rgba(192, 132, 252, .35);
+  color: #f3e8ff;
+}
+.contact-item strong {
+  display: block;
+  font-size: 15px;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.contact-item span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(203, 213, 225, .78);
+}
+.contact-item small.contact-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #c084fc;
+  margin-bottom: 3px;
+}
+.contact-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.contact-trust span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #bbf7d0;
+  background: rgba(34, 197, 94, .11);
+  border: 1px solid rgba(34, 197, 94, .28);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.contact-form-card {
+  height: 100%;
+  padding: 28px;
+  border-radius: 22px;
+  background: rgba(8, 7, 18, .72);
+  border: 1px solid rgba(255, 255, 255, .1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact-form-card h3 {
+  font-size: 21px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+.contact-form-card .form-sub {
+  font-size: 13px;
+  color: rgba(203, 213, 225, .72);
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+.contact-form {
+  display: grid;
+  gap: 13px;
+}
+.contact-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.contact-field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .045);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.contact-field select option {
+  background: #141026;
+  color: #fff;
+}
+.contact-field textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: #c084fc;
+  background: rgba(168, 85, 247, .07);
+  box-shadow: 0 0 0 3px rgba(192, 132, 252, .16);
+}
+.contact-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 14px 20px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.contact-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: rgba(203, 213, 225, .68);
+  text-align: center;
+  min-height: 18px;
+}
+.contact-note.is-ok {
+  color: #86efac;
+}
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.footer-contact-links a {
+  color: rgba(226, 232, 240, .82);
+  text-decoration: none;
+  font-size: 13px;
+}
+.footer-contact-links a:hover {
+  color: #e9d5ff;
+}
+@media (max-width: 900px) {
+  .contact-shell {
+    grid-template-columns: 1fr;
+    padding: 26px 20px;
+    gap: 22px;
+  }
+  .contact-form-card {
+    padding: 22px 18px;
+  }
+}
+@media (max-width: 560px) {
+  .contact-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ====== JABO BILINGUAL TOGGLE (ID / EN) ====== */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(192, 132, 252, .32);
+  gap: 2px;
+  flex-shrink: 0;
+}
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(226, 232, 240, .72);
+  font: 700 11px/1 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: .04em;
+  padding: 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.lang-btn:hover {
+  color: #fff;
+}
+.lang-btn.is-active {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(168, 85, 247, .35);
+}
+@media (max-width: 520px) {
+  .nav-actions {
+    gap: 8px;
+  }
+  .lang-btn {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+}
+
+/* ====== JABO PORTFOLIO GRID: 4x2 DESKTOP & 3x2 MOBILE (VERTICAL SCROLL) ====== */
+html, body {
+  overflow-x: clip;
+}
+.space-background {
+  overflow: hidden;
+}
+.portfolio-filters {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 auto 22px !important;
+  max-width: 100% !important;
+  overflow-x: visible !important;
+  padding: 0 4px !important;
+}
+.portfolio-mobile-head {
+  display: none !important;
+}
+.portfolio-carousel-nav {
+  display: none !important;
+}
+.portfolio-universe {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-rows: 256px !important;
+  align-content: start !important;
+  gap: 18px !important;
+  min-height: 0 !important;
+  max-width: 1120px !important;
+  max-height: 556px !important; /* Pas 2 baris (256*2 + 18 + 26) */
+  margin: 0 auto !important;
+  padding: 10px 6px 16px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior-y: contain !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  scroll-snap-type: none !important;
+  scrollbar-width: none !important; /* Sembunyikan scrollbar agar bersih & seamless */
+  -ms-overflow-style: none !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 10px, #000 calc(100% - 26px), transparent 100%);
+}
+.portfolio-universe::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.portfolio-universe::before,
+.portfolio-universe::after,
+.portfolio-orbit,
+.portfolio-center {
+  display: none !important;
+}
+.portfolio-universe .portfolio-float-card,
+.portfolio-universe .float-1,
+.portfolio-universe .float-2,
+.portfolio-universe .float-3,
+.portfolio-universe .float-4,
+.portfolio-universe .float-5,
+.portfolio-universe .float-6,
+.portfolio-universe .float-7,
+.portfolio-universe .float-8,
+.portfolio-universe .float-9,
+.portfolio-universe .float-10 {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  overflow: hidden !important;
+  border-radius: 18px !important;
+  background: rgba(20, 15, 38, .78) !important;
+  border: 1px solid rgba(255, 255, 255, .06) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .28) !important;
+  text-align: left !important;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease !important;
+}
+.portfolio-universe .portfolio-float-card:hover {
+  transform: translateY(-4px) !important;
+  background: rgba(28, 20, 52, .92) !important;
+  border-color: rgba(192, 132, 252, .52) !important;
+  box-shadow: 0 18px 36px rgba(139, 92, 246, .26) !important;
+}
+.portfolio-universe .portfolio-float-card.is-filtered-out {
+  display: none !important;
+}
+.portfolio-universe .portfolio-thumb-wrap {
+  position: relative !important;
+  width: 100% !important;
+  height: 164px !important;
+  flex: 0 0 164px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  background: #0d0a1a !important;
+}
+.portfolio-universe .portfolio-thumb-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  display: block !important;
+  transition: transform .35s ease !important;
+}
+.portfolio-universe .portfolio-float-card:hover .portfolio-thumb-wrap img {
+  transform: scale(1.05) !important;
+}
+.portfolio-universe .portfolio-card-meta {
+  padding: 12px 34px 12px 13px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+.portfolio-universe .portfolio-card-meta strong {
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  color: #fff !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+.portfolio-universe .portfolio-card-meta small {
+  font-size: 11.5px !important;
+  line-height: 1.25 !important;
+  color: rgba(203, 213, 225, .74) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.portfolio-universe .portfolio-card-open {
+  position: absolute !important;
+  right: 10px !important;
+  bottom: 12px !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 7px !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 12px !important;
+  background: rgba(168, 85, 247, .18) !important;
+  color: #e9d5ff !important;
+  border: 1px solid rgba(192, 132, 252, .32) !important;
+}
+.portfolio-note {
+  margin-top: 14px !important;
+  font-size: 13px !important;
+  color: rgba(203, 213, 225, .75) !important;
+  text-align: center !important;
+}
+
+/* Tablet menengah (769px–1024px): tetap 4 kolom rapat */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .portfolio-universe {
+    gap: 12px !important;
+    grid-auto-rows: 224px !important;
+    max-height: 492px !important;
+  }
+  .portfolio-universe .portfolio-thumb-wrap {
+    height: 138px !important;
+    flex-basis: 138px !important;
+  }
+}
+
+/* Ponsel (<= 768px): 3 kolom ke samping x 2 baris + vertical scroll */
+@media (max-width: 768px) {
+  .portfolio-mobile-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-bottom: 10px !important;
+  }
+  .portfolio-swipe-hint {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #d8b4fe !important;
+    background: rgba(168, 85, 247, .14) !important;
+    border: 1px solid rgba(192, 132, 252, .32) !important;
+    padding: 5px 10px !important;
+    border-radius: 999px !important;
+  }
+  .portfolio-filters {
+    gap: 6px !important;
+    margin-bottom: 12px !important;
+  }
+  .portfolio-filter-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+  .portfolio-universe {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-auto-rows: 138px !important;
+    gap: 8px !important;
+    padding: 6px 2px 14px !important;
+    max-height: 304px !important; /* Pas 2 baris + fade halus bawah */
+    border-radius: 0 !important;
+  }
+  .portfolio-universe::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+  }
+  .portfolio-universe .portfolio-float-card,
+  .portfolio-universe .float-1,
+  .portfolio-universe .float-2,
+  .portfolio-universe .float-3,
+  .portfolio-universe .float-4,
+  .portfolio-universe .float-5,
+  .portfolio-universe .float-6,
+  .portfolio-universe .float-7,
+  .portfolio-universe .float-8,
+  .portfolio-universe .float-9,
+  .portfolio-universe .float-10 {
+    border-radius: 12px !important;
+  }
+  .portfolio-universe .portfolio-thumb-wrap {
+    height: 90px !important;
+    flex: 0 0 90px !important;
+  }
+  .portfolio-universe .portfolio-card-meta {
+    padding: 6px 6px !important;
+    gap: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+  .portfolio-universe .portfolio-card-meta strong {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+  }
+  .portfolio-universe .portfolio-card-meta small {
+    display: none !important;
+  }
+  .portfolio-universe .portfolio-card-open {
+    display: none !important;
+  }
+  .portfolio-note {
+    font-size: 11.5px !important;
+    margin-top: 10px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1730,8 +2261,15 @@ body {
         <span class="brand-tagline">Usaha, Bisnis dan UMKM</span>
       </span>
     </a>
-    <nav class="nav-links" id="navLinks"><a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#portofolio">Portofolio</a><a href="#harga">Paket Harga</a><a href="#faq">FAQ</a></nav>
-    <div class="nav-actions"><a class="btn btn-primary wa-link" href="#kontak">Konsultasi Gratis ↗</a><button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button></div>
+    <nav class="nav-links" id="navLinks"><a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#portofolio">Portofolio</a><a href="#harga">Paket Harga</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+    <div class="nav-actions">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Pilih bahasa / Select language">
+        <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-primary wa-link" href="#kontak">Konsultasi Gratis ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    </div>
   </div></div>
 
   <main id="home">
@@ -1795,7 +2333,7 @@ body {
           <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEikw27ZzSuG6qCECLk0uUJILAQJUNuZQ8hn_yjYzqTShgzu0qHoGKoU1fdz0B6lUCAnI57My7kaXK33TuSXqpBXpEiferkJ_qNdRL7EXBCpvZKTHJ5PfUF1cbjdH5FgNNduFfqjOrqMtq4flCwXaNSiadqC0WpkzpHDj6tkJJgWQmwIRAaqy8dqUqdEIG-g/s1600/Neon%20JABO%20Mascot%20Portrait.png" alt="Maskot JABO">
           <span><strong>JABO Portfolio</strong><small id="portfolioCountBadge">10 Karya Pilihan</small></span>
         </span>
-        <span class="portfolio-swipe-hint">Geser →</span>
+        <span class="portfolio-swipe-hint">Scroll ↕</span>
       </div>
 
       <div class="portfolio-filters" id="portfolioFilters" role="tablist" aria-label="Filter kategori portofolio">
@@ -1948,7 +2486,7 @@ body {
         <div class="portfolio-dots" id="portfolioDots"></div>
         <span class="portfolio-counter" id="portfolioCounter">1 / 10</span>
       </div>
-      <p class="portfolio-note">Pilih salah satu proyek untuk melihat preview halaman dan mengunjungi website aslinya.</p>
+      <p class="portfolio-note">Scroll ke atas/bawah di dalam kotak untuk melihat semua karya, lalu klik untuk preview dan mengunjungi website aslinya.</p>
 
       <div class="portfolio-modal" id="portfolioModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="portfolioModalTitle">
         <div class="portfolio-modal-backdrop" data-portfolio-close></div>
@@ -2099,10 +2637,131 @@ body {
 </div>
 </div></section>
 
-    <section class="section" id="kontak"><div class="container"><div class="final-cta reveal"><span class="eyebrow">Let's build your digital presence</span><h2>Siap Membuat Bisnis Anda <span class="gradient-text">Tampil Lebih Profesional?</span></h2><p>Ceritakan kebutuhan website Anda. Kami bantu arahkan jenis website, fitur, dan konsep yang paling sesuai dengan tujuan bisnis.</p><a class="btn btn-primary wa-link" href="#kontak">Mulai Konsultasi via WhatsApp ↗</a></div></div></section>
+    <section class="section" id="kontak">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-info-col">
+            <span class="eyebrow">Kontak</span>
+            <h2>Memiliki <span class="gradient-text">Pertanyaan?</span></h2>
+            <p class="contact-lead">Kami siap membantu Anda! Jangan ragu untuk menghubungi tim JABO. Konsultasi santai soal website, landing page, atau katalog digital — kami merespons secepat mungkin.</p>
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <small class="contact-kicker">Area Layanan</small>
+                  <strong>Online · Seluruh Indonesia</strong>
+                  <span>Studio digital remote — diskusi &amp; serah terima praktis via WhatsApp atau Zoom.</span>
+                </div>
+              </div>
+
+              <a class="contact-item wa-link" href="https://wa.me/6282111806456" target="_blank" rel="noopener noreferrer">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <div>
+                  <small class="contact-kicker">WhatsApp (Respon Cepat)</small>
+                  <strong>0821-1180-6456</strong>
+                  <span>Klik untuk langsung chat &amp; konsultasi gratis.</span>
+                </div>
+              </a>
+
+              <a class="contact-item" href="tel:082111806456">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <small class="contact-kicker">Telepon</small>
+                  <strong>0821-1180-6456</strong>
+                  <span>Terhubung langsung ke tim JABO.</span>
+                </div>
+              </a>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <small class="contact-kicker">Jam Operasional</small>
+                  <strong>Fleksibel — Setiap Hari (24 Jam)</strong>
+                  <span>Bebas chat kapan saja, kami usahakan balas secepat mungkin.</span>
+                </div>
+              </div>
+
+              <!-- OPSIONAL: Uncomment baris di bawah jika ingin menambahkan Email & Sosmed nanti
+              <a class="contact-item" href="mailto:halo@domainanda.com">
+                <div class="contact-icon" aria-hidden="true">@</div>
+                <div>
+                  <small class="contact-kicker">Email</small>
+                  <strong>halo@domainanda.com</strong>
+                  <span>Untuk kebutuhan penawaran &amp; kerja sama.</span>
+                </div>
+              </a>
+              -->
+            </div>
+
+            <div class="contact-trust">
+              <span>✓ Konsultasi Gratis</span>
+              <span>✓ Fleksibel Kapan Saja</span>
+              <span>✓ Skema DP &amp; Pelunasan</span>
+            </div>
+          </div>
+
+          <div class="contact-form-col">
+            <div class="contact-form-card">
+              <h3>Kirim Pesan ke WhatsApp</h3>
+              <p class="form-sub">Isi singkat kebutuhan Anda, pesan akan otomatis tersusun dan langsung terbuka di WhatsApp JABO.</p>
+              <form class="contact-form" id="jaboContactForm">
+                <div class="contact-form-row">
+                  <div class="contact-field">
+                    <label for="cfNama">Nama Anda *</label>
+                    <input type="text" id="cfNama" placeholder="Contoh: Budi" required>
+                  </div>
+                  <div class="contact-field">
+                    <label for="cfUsaha">Nama Usaha (Opsional)</label>
+                    <input type="text" id="cfUsaha" placeholder="Contoh: Kopi Maju">
+                  </div>
+                </div>
+                <div class="contact-field">
+                  <label for="cfKebutuhan">Kebutuhan Layanan</label>
+                  <select id="cfKebutuhan">
+                    <option value="Landing Page Bisnis / UMKM">Landing Page Bisnis / UMKM</option>
+                    <option value="Website Company Profile">Website Company Profile</option>
+                    <option value="Katalog Produk / Menu Digital">Katalog Produk / Menu Digital</option>
+                    <option value="Template Website Siap Pakai">Template Website Siap Pakai</option>
+                    <option value="JABO Care (Maintenance & Update)">JABO Care (Maintenance &amp; Update)</option>
+                    <option value="Konsultasi Lainnya">Konsultasi Lainnya</option>
+                  </select>
+                </div>
+                <div class="contact-field">
+                  <label for="cfPesan">Ceritakan Kebutuhan Anda *</label>
+                  <textarea id="cfPesan" placeholder="Contoh: Saya mau buat website katalog untuk usaha saya, kira-kira paket mana yang cocok?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary contact-submit">Kirim Pesan via WhatsApp ↗</button>
+                <p class="contact-note" id="cfNote">Langsung terhubung ke WA 0821-1180-6456 — tanpa biaya konsultasi.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">✦</span>JABO<span style="color:#c084fc">. Jasa Bikin Online Bisnismu</span></a><span>© <span id="year"></span> JABO Website & Digital Solutions.</span><span>Professional presence. Built for your business.</span></div></footer>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span>JABO<span style="color:#c084fc">. Jasa Bikin Online Bisnismu</span></a>
+      <div class="footer-contact-links">
+        <a href="#layanan">Layanan</a>
+        <a href="#portofolio">Portofolio</a>
+        <a href="#harga">Harga</a>
+        <a href="#kontak">Kontak</a>
+        <a class="wa-link" href="https://wa.me/6282111806456" target="_blank" rel="noopener noreferrer">WA 0821-1180-6456</a>
+      </div>
+      <span>© <span id="year"></span> JABO · Layanan Online Fleksibel (Setiap Hari).</span>
+    </div>
+  </footer>
   <div class="mobile-cta"><a class="btn btn-primary wa-link" href="#kontak">Konsultasi Gratis via WhatsApp ↗</a></div>
 
   <script>
@@ -2128,19 +2787,64 @@ body {
 
     function whatsappUrl(plan = '') {
       const number = CONFIG.whatsapp.replace(/\D/g, '');
-      const message = plan
-        ? `Halo ${CONFIG.brand}, saya tertarik dengan layanan ${plan}. Saya ingin konsultasi mengenai kebutuhan website saya.`
-        : `Halo ${CONFIG.brand}, saya ingin konsultasi mengenai jasa pembuatan website dan landing page.`;
+      const isEn = window.JABO_LANG === 'en';
+      const message = isEn
+        ? (plan
+            ? `Hello ${CONFIG.brand}, I'm interested in ${plan}. I'd like to discuss my website needs.`
+            : `Hello ${CONFIG.brand}, I'd like to consult about website and landing page development.`)
+        : (plan
+            ? `Halo ${CONFIG.brand}, saya tertarik dengan layanan ${plan}. Saya ingin konsultasi mengenai kebutuhan website saya.`
+            : `Halo ${CONFIG.brand}, saya ingin konsultasi mengenai jasa pembuatan website dan landing page.`);
       return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
     }
-    document.querySelectorAll('.wa-link').forEach(link => {
-      const plan = link.dataset.plan || '';
-      link.href = whatsappUrl(plan);
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    });
+    window.jaboRefreshWaLinks = function () {
+      document.querySelectorAll('.wa-link').forEach(link => {
+        const plan = (window.JABO_LANG === 'en' && link.dataset.planEn) ? link.dataset.planEn : (link.dataset.plan || '');
+        link.href = whatsappUrl(plan);
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      });
+    };
+    window.jaboRefreshWaLinks();
 
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Handler Form Kontak -> WhatsApp
+    const jaboContactForm = document.getElementById('jaboContactForm');
+    if (jaboContactForm) {
+      jaboContactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nama = (document.getElementById('cfNama').value || '').trim();
+        const usaha = (document.getElementById('cfUsaha').value || '').trim();
+        const kebutuhan = document.getElementById('cfKebutuhan').value;
+        const pesan = (document.getElementById('cfPesan').value || '').trim();
+        const number = CONFIG.whatsapp.replace(/\D/g, '');
+        const lines = window.JABO_LANG === 'en'
+          ? [
+              `Hello ${CONFIG.brand}, I'd like to consult:`,
+              `• Name: ${nama}`,
+              usaha ? `• Business: ${usaha}` : null,
+              `• Service: ${kebutuhan}`,
+              `• Message: ${pesan}`
+            ].filter(Boolean)
+          : [
+              `Halo ${CONFIG.brand}, saya ingin konsultasi:`,
+              `• Nama: ${nama}`,
+              usaha ? `• Usaha: ${usaha}` : null,
+              `• Kebutuhan: ${kebutuhan}`,
+              `• Pesan: ${pesan}`
+            ].filter(Boolean);
+        const url = `https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        const note = document.getElementById('cfNote');
+        if (note) {
+          note.textContent = window.JABO_LANG === 'en'
+            ? 'Opening WhatsApp with your message. Thank you!'
+            : 'WhatsApp dibuka dengan pesan Anda. Terima kasih!';
+          note.classList.add('is-ok');
+        }
+      });
+    }
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -2379,17 +3083,21 @@ document.addEventListener("DOMContentLoaded", function () {
       const rawNumber = (typeof CONFIG !== "undefined" && CONFIG.whatsapp) ? CONFIG.whatsapp : "6282111806456";
       const number = String(rawNumber).replace(/\D/g, "");
       const brand = (typeof CONFIG !== "undefined" && CONFIG.brand) ? CONFIG.brand : "JABO";
-      const msg = "Halo tim " + brand + ", saya lihat portofolio *" + projectName + "* (" + projectCategory + ") dan tertarik membuat website yang mirip. Bisa diskusi kebutuhan & biayanya?";
+      const msg = window.JABO_LANG === "en"
+        ? "Hello " + brand + " team, I viewed the *" + projectName + "* (" + projectCategory + ") portfolio and I'm interested in building a similar website. Can we discuss scope and pricing?"
+        : "Halo tim " + brand + ", saya lihat portofolio *" + projectName + "* (" + projectCategory + ") dan tertarik membuat website yang mirip. Bisa diskusi kebutuhan & biayanya?";
       return "https://wa.me/" + number + "?text=" + encodeURIComponent(msg);
     }
 
     function openPortfolio(card) {
       lastTrigger = card;
+      const isEn = window.JABO_LANG === "en";
       const projectName = card.dataset.project || "Portfolio JABO";
-      const projectCategory = card.dataset.category || "Website Portfolio";
+      const projectCategory = (isEn && card.dataset.categoryEn) ? card.dataset.categoryEn : (card.dataset.category || "Website Portfolio");
+      const projectDesc = (isEn && card.dataset.descriptionEn) ? card.dataset.descriptionEn : (card.dataset.description || "");
       title.textContent = projectName;
       category.textContent = projectCategory;
-      description.textContent = card.dataset.description || "";
+      description.textContent = projectDesc;
       image.src = card.dataset.image || "";
       image.alt = "Preview website " + projectName;
       visit.href = card.dataset.url || "#";
@@ -2444,7 +3152,7 @@ document.addEventListener("DOMContentLoaded", function () {
       dotsWrap.appendChild(dot);
     });
     counterEl.textContent = list.length ? "1 / " + list.length : "0 / 0";
-    if (countBadge) countBadge.textContent = list.length + " Karya Pilihan";
+    if (countBadge) countBadge.textContent = list.length + (window.JABO_LANG === "en" ? " Selected Works" : " Karya Pilihan");
   }
 
   function updateActiveDot() {
@@ -2492,13 +3200,407 @@ document.addEventListener("DOMContentLoaded", function () {
         const match = filter === "all" || card.dataset.group === filter;
         card.classList.toggle("is-filtered-out", !match);
       });
-      if (universe) universe.scrollTo({ left: 0, behavior: "smooth" });
+      if (universe) universe.scrollTo({ top: 0, behavior: "smooth" });
       renderDots();
     });
   });
 
   renderDots();
 });
+</script>
+
+<script>
+/* ====== JABO BILINGUAL ENGINE (ID / EN + MARKET-ADJUSTED USD PRICING) ====== */
+(function () {
+  const LANG_KEY = "jabo_lang_v1";
+  // Edit harga USD di sini kapan saja tanpa menyentuh HTML utama:
+  const EN_PRICING = {
+    starter: "From $149",
+    business: "From $349",
+    custom: "Custom Quote",
+    careBasic: '$19 <small>/ mo</small>',
+    careBasicAnnual: "Or $190 / yr (save 2 months)",
+    careBiz: '$39 <small>/ mo</small>',
+    careBizAnnual: "Or $390 / yr (save 2 months)"
+  };
+
+  // Daftar pasangan [selector, htmlAtauText, mode] ('text' | 'html' | 'placeholder')
+  const EN_MAP = [
+    [".brand-description", "Online Digital Studio", "text"],
+    [".brand-tagline", "SMEs, Brands & Businesses", "text"],
+    ["#navLinks a[href='#layanan']", "Services", "text"],
+    ["#navLinks a[href='#keunggulan']", "Why Us", "text"],
+    ["#navLinks a[href='#portofolio']", "Portfolio", "text"],
+    ["#navLinks a[href='#harga']", "Pricing", "text"],
+    ["#navLinks a[href='#faq']", "FAQ", "text"],
+    ["#navLinks a[href='#kontak']", "Contact", "text"],
+    [".nav-actions .btn-primary", "Free Consultation ↗", "text"],
+    [".mobile-cta .btn-primary", "Free Consultation via WhatsApp ↗", "text"],
+
+    // Hero
+    [".hero-copy .eyebrow", "Website & Digital Experience Studio", "text"],
+    [".hero-copy h1", 'Turn Your Business Into <span class="gradient-text">Something Unmissable.</span>', "html"],
+    [".hero-copy p", "A website is more than a digital brochure. Build trust, look more professional, and help potential clients decide faster with a website tailored to your business goals.", "text"],
+    [".hero-buttons .btn-primary", "Free Consultation <span>↗</span>", "html"],
+    [".hero-buttons .btn-outline", "View Live Examples ↓", "text"],
+    [".trust-line", '<span class="check">✦</span><span>Professional design</span><span>·</span><span>Mobile-first responsive</span><span>·</span><strong>Built to grow</strong>', "html"],
+    [".diary-thanks", "<span>Thank you</span><span>for opening</span><span>JABO Diary</span>", "html"],
+    [".astronaut-hint", "✦ TAP THE BOOK", "text"],
+
+    // Proof bar
+    [".proof-inner strong", "Digital solutions for:", "text"],
+    [".proof-inner .proof-item:nth-of-type(1)", "✦ SMEs & Brands", "text"],
+    [".proof-inner .proof-item:nth-of-type(2)", "✦ Companies", "text"],
+    [".proof-inner .proof-item:nth-of-type(3)", "✦ Contractors & Property", "text"],
+    [".proof-inner .proof-item:nth-of-type(4)", "✦ Digital Products", "text"],
+    [".proof-inner .proof-item:nth-of-type(5)", "✦ Personal Brands", "text"],
+
+    // Services
+    ["#layanan .section-head .eyebrow", "JABO Services", "text"],
+    ["#layanan .section-head h2", 'Your Partner for <span class="gradient-text">Every Business</span> Goal.', "html"],
+    ["#layanan .section-head p", "Choose the solution that matches your goals — from company profiles to conversion-focused landing pages.", "text"],
+    ["#layanan .cards .card:nth-child(1) h3", "Company Profile", "text"],
+    ["#layanan .cards .card:nth-child(1) p", "Present your profile, services, projects, and credibility in a crisp, professional website.", "text"],
+    ["#layanan .cards .card:nth-child(1) .card-cta", "Ask about this service ↗", "text"],
+    ["#layanan .cards .card:nth-child(2) h3", "Sales Landing Page", "text"],
+    ["#layanan .cards .card:nth-child(2) p", "High-converting promo pages with clear flow, offers, and CTAs built to generate leads.", "text"],
+    ["#layanan .cards .card:nth-child(2) .card-cta", "Ask about this service ↗", "text"],
+    ["#layanan .cards .card:nth-child(3) h3", "Catalog Website", "text"],
+    ["#layanan .cards .card:nth-child(3) p", "Organize products or services for effortless browsing with direct inquiry or order buttons.", "text"],
+    ["#layanan .cards .card:nth-child(3) .card-cta", "Ask about this service ↗", "text"],
+    ["#layanan .cards .card:nth-child(4) h3", "Personal Brand Website", "text"],
+    ["#layanan .cards .card:nth-child(4) p", "Build lasting authority for consultants, creators, practitioners, and founders.", "text"],
+    ["#layanan .cards .card:nth-child(4) .card-cta", "Ask about this service ↗", "text"],
+    ["#layanan .cards .card:nth-child(5) h3", "Property & Project Showcase", "text"],
+    ["#layanan .cards .card:nth-child(5) p", "Present developments, units, specs, galleries, and marketing details cleanly.", "text"],
+    ["#layanan .cards .card:nth-child(5) .card-cta", "Ask about this service ↗", "text"],
+    ["#layanan .cards .card:nth-child(6) h3", "Maintenance & Updates", "text"],
+    ["#layanan .cards .card:nth-child(6) p", "Ongoing content updates and enhancements tailored to your agreed maintenance plan.", "text"],
+    ["#layanan .cards .card:nth-child(6) .card-cta", "View JABO Care plans ↓", "text"],
+
+    // Why Us
+    ["#keunggulan .problem-grid > div:first-child .eyebrow", "Why Every Business Needs a Website", "text"],
+    ["#keunggulan .problem-grid > div:first-child h2", 'Don’t Let Prospects <span class="gradient-text">Hesitate</span> Because They Can’t Find You.', "html"],
+    ["#keunggulan .problem-grid > div:first-child > p", "Today, buyers check you online before reaching out. A clear, structured website instantly explains who you are and what you offer.", "text"],
+    ["#keunggulan .problem:nth-child(1) span", "Business info is scattered and hard to find.", "text"],
+    ["#keunggulan .problem:nth-child(2) span", "Visitors aren’t sure what step to take next.", "text"],
+    ["#keunggulan .solution .eyebrow", "The JABO Solution", "text"],
+    ["#keunggulan .solution h3", "Make a stronger, more trustworthy first impression.", "text"],
+    ["#keunggulan .solution p", "We craft websites around visual polish, clear structure, and frictionless ways to reach you.", "text"],
+    ["#keunggulan .solution li:nth-child(1)", "Custom design aligned with your brand identity", "text"],
+    ["#keunggulan .solution li:nth-child(2)", "Optimized for mobile, tablet, and desktop", "text"],
+    ["#keunggulan .solution li:nth-child(3)", "Clear, easy-to-scan content hierarchy", "text"],
+    ["#keunggulan .solution li:nth-child(4)", "Prominent WhatsApp & consultation CTAs", "text"],
+    ["#keunggulan .solution li:nth-child(5)", "Foundational SEO & fast loading performance", "text"],
+
+    // Process
+    ["section:has(.process) .section-head .eyebrow", "How It Works", "text"],
+    ["section:has(.process) .section-head h2", 'From Idea to <span class="gradient-text">Live Website.</span>', "html"],
+    ["section:has(.process) .section-head p", "A transparent workflow so you always know what happens at every stage.", "text"],
+    [".process .step:nth-child(1) h3", "Consultation", "text"],
+    [".process .step:nth-child(1) p", "Share your business, audience, goals, and website vision.", "text"],
+    [".process .step:nth-child(2) h3", "Concept & Proposal", "text"],
+    [".process .step:nth-child(2) p", "We define the scope, design direction, timeline, and quote.", "text"],
+    [".process .step:nth-child(3) h3", "Design & Build", "text"],
+    [".process .step:nth-child(3) p", "Your website is built and reviewed together via live preview.", "text"],
+    [".process .step:nth-child(4) h3", "Launch", "text"],
+    [".process .step:nth-child(4) p", "Once approved and finalized, your website goes live globally.", "text"],
+
+    // Portfolio
+    ["#portofolio .section-head .eyebrow", "Portfolio", "text"],
+    ["#portofolio .section-head h2", 'Websites We Have <span class="gradient-text">BUILT</span>', "html"],
+    ["#portofolio .section-head p", "Each website and landing page below was crafted around our clients’ unique ideas, brand identity, and goals.", "text"],
+    [".portfolio-swipe-hint", "Scroll ↕", "text"],
+    [".portfolio-filter-btn[data-filter='all']", "All <span>10</span>", "html"],
+    [".portfolio-filter-btn[data-filter='properti']", "Property & Services <span>3</span>", "html"],
+    [".portfolio-filter-btn[data-filter='digital']", "Digital Products <span>3</span>", "html"],
+    [".portfolio-filter-btn[data-filter='komunitas']", "Community <span>4</span>", "html"],
+    [".portfolio-note", "Scroll up/down inside the grid to view all projects, then tap any card to preview and visit the live website.", "text"],
+    ["#portfolioModalWa", "Build Something Like This ↗", "text"],
+    ["#portfolioModalVisit", "Visit Live Site ↗", "text"],
+    ["#portfolioModal .portfolio-modal-actions button", "Close", "text"],
+
+    // Pricing
+    ["#harga .section-head .eyebrow", "Service Packages", "text"],
+    ["#harga .section-head h2", 'Start with Your Goal, <span class="gradient-text">Not Just Price.</span>', "html"],
+    ["#harga .section-head p", "Indicative starting rates for international clients (USD). Final quotes depend on pages, features, assets, domain, and complexity.", "text"],
+    [".pricing-grid .price-card:nth-child(1) h3", "Landing Page Basic", "text"],
+    [".pricing-grid .price-card:nth-child(1) > p", "For promoting a single product, service, or campaign.", "text"],
+    [".pricing-grid .price-card:nth-child(1) .price", EN_PRICING.starter, "text"],
+    [".pricing-grid .price-card:nth-child(1) > small", "Starting estimate (USD)", "text"],
+    [".pricing-grid .price-card:nth-child(1) li:nth-child(1)", "1 high-converting landing page", "text"],
+    [".pricing-grid .price-card:nth-child(1) li:nth-child(2)", "Responsive mobile-first design", "text"],
+    [".pricing-grid .price-card:nth-child(1) li:nth-child(3)", "Clear product or service copy", "text"],
+    [".pricing-grid .price-card:nth-child(1) li:nth-child(4)", "Direct WhatsApp CTA button", "text"],
+    [".pricing-grid .price-card:nth-child(1) li:nth-child(5)", "Simple inquiry form", "text"],
+    [".pricing-grid .price-card:nth-child(1) li:nth-child(6)", "Foundational SEO setup", "text"],
+    [".pricing-grid .price-card:nth-child(1) .btn", "Ask About Starter", "text"],
+
+    [".pricing-grid .price-card:nth-child(2) .popular", "MOST POPULAR", "text"],
+    [".pricing-grid .price-card:nth-child(2) h3", "Company Profile", "text"],
+    [".pricing-grid .price-card:nth-child(2) > p", "For growing businesses seeking credibility and trust.", "text"],
+    [".pricing-grid .price-card:nth-child(2) .price", EN_PRICING.business, "text"],
+    [".pricing-grid .price-card:nth-child(2) > small", "Starting estimate (USD)", "text"],
+    [".pricing-grid .price-card:nth-child(2) li:nth-child(1)", "Up to 5 core pages", "text"],
+    [".pricing-grid .price-card:nth-child(2) li:nth-child(2)", "Custom brand-aligned UI", "text"],
+    [".pricing-grid .price-card:nth-child(2) li:nth-child(3)", "About, services & contact pages", "text"],
+    [".pricing-grid .price-card:nth-child(2) li:nth-child(4)", "Interactive gallery or portfolio", "text"],
+    [".pricing-grid .price-card:nth-child(2) li:nth-child(5)", "WhatsApp & lead integration", "text"],
+    [".pricing-grid .price-card:nth-child(2) li:nth-child(6)", "Foundational SEO setup", "text"],
+    [".pricing-grid .price-card:nth-child(2) .btn", "Consult Business Plan", "text"],
+
+    [".pricing-grid .price-card:nth-child(3) h3", "Website Advanced", "text"],
+    [".pricing-grid .price-card:nth-child(3) > p", "For bespoke features, workflows, and custom integrations.", "text"],
+    [".pricing-grid .price-card:nth-child(3) .price", EN_PRICING.custom, "text"],
+    [".pricing-grid .price-card:nth-child(3) > small", "Tailored to scope", "text"],
+    [".pricing-grid .price-card:nth-child(3) li:nth-child(1)", "Flexible page architecture", "text"],
+    [".pricing-grid .price-card:nth-child(3) li:nth-child(2)", "Product catalogs or custom tools", "text"],
+    [".pricing-grid .price-card:nth-child(3) li:nth-child(3)", "Third-party API integrations", "text"],
+    [".pricing-grid .price-card:nth-child(3) li:nth-child(4)", "Lightweight admin dashboards", "text"],
+    [".pricing-grid .price-card:nth-child(3) li:nth-child(5)", "Phased delivery option", "text"],
+    [".pricing-grid .price-card:nth-child(3) li:nth-child(6)", "Quoted transparently by scope", "text"],
+    [".pricing-grid .price-card:nth-child(3) .btn", "Discuss Custom Scope", "text"],
+    [".price-disclaimer", "Rates above are indicative international estimates in USD (Indonesian local pricing available by switching to ID). Domain & custom backend fees are quoted separately if needed.", "text"],
+
+    // Payment flow
+    [".payment-flow-head .eyebrow", "Safe & Transparent Milestones", "text"],
+    [".payment-flow-head h3", 'Simple <span class="gradient-text">50/50 Milestone</span> Payment', "html"],
+    [".payment-flow-head p", "Clear stages from kickoff to live launch for complete peace of mind.", "text"],
+    [".pay-step:nth-child(1) .pay-step-num", "Step 01 · 50% Deposit", "text"],
+    [".pay-step:nth-child(1) strong", "Confirm & Kickoff", "text"],
+    [".pay-step:nth-child(1) p", "Once scope and invoice are agreed via WhatsApp, we begin building on a private live preview link.", "text"],
+    [".pay-step:nth-child(2) .pay-step-num", "Step 02 · Review", "text"],
+    [".pay-step:nth-child(2) strong", "Live Demo & Revisions", "text"],
+    [".pay-step:nth-child(2) p", "Test your site directly on mobile and desktop. Revisions follow the agreed project scope.", "text"],
+    [".pay-step:nth-child(3) .pay-step-num", "Step 03 · Final 50%", "text"],
+    [".pay-step:nth-child(3) strong", "Launch & Handover", "text"],
+    [".pay-step:nth-child(3) p", "After final payment, your domain goes live and full access is handed over — or maintained via JABO Care.", "text"],
+    [".pay-note", 'Payments via <strong>International Bank Transfer / Wise / PayPal</strong> (or Indonesian Bank / QRIS) against an official invoice. Transparent, no hidden platform markups.', "html"],
+
+    // JABO Care
+    [".care-head .eyebrow", "Optional Add-on · Maintenance", "text"],
+    [".care-head h3", 'Prefer Hands-Off Upkeep? <span class="gradient-text">Leave It to JABO Care.</span>', "html"],
+    [".care-head p", "Monthly website care after launch. Simply send updates via WhatsApp and we handle the tech.", "text"],
+    [".care-card:nth-child(1) h4", "Light & Secure Care", "text"],
+    [".care-card:nth-child(1) > p", "Ideal for company profiles and landing pages with occasional updates.", "text"],
+    [".care-card:nth-child(1) .care-price", EN_PRICING.careBasic, "html"],
+    [".care-card:nth-child(1) .care-annual", EN_PRICING.careBasicAnnual, "text"],
+    [".care-card:nth-child(1) li:nth-child(1)", "Uptime & active SSL monitoring", "text"],
+    [".care-card:nth-child(1) li:nth-child(2)", "Safe code backup on GitHub", "text"],
+    [".care-card:nth-child(1) li:nth-child(3)", "Basic Cloudflare protection & tuning", "text"],
+    [".care-card:nth-child(1) li:nth-child(4)", "1× minor update/month (text, photos, prices, WA)", "text"],
+    [".care-card:nth-child(1) .btn", "Ask About Care Basic ↗", "text"],
+
+    [".care-card:nth-child(2) .popular", "BEST VALUE", "text"],
+    [".care-card:nth-child(2) .plan", "JABO Care Business", "text"],
+    [".care-card:nth-child(2) h4", "Active Promos & Frequent Updates", "text"],
+    [".care-card:nth-child(2) > p", "Great for SMEs, catalogs, and businesses running regular offers.", "text"],
+    [".care-card:nth-child(2) .care-price", EN_PRICING.careBiz, "html"],
+    [".care-card:nth-child(2) .care-annual", EN_PRICING.careBizAnnual, "text"],
+    [".care-card:nth-child(2) li:nth-child(1)", "Everything included in Care Basic", "text"],
+    [".care-card:nth-child(2) li:nth-child(2)", "Up to 3× content/promo updates per month", "text"],
+    [".care-card:nth-child(2) li:nth-child(3)", "Add catalog or portfolio items", "text"],
+    [".care-card:nth-child(2) li:nth-child(4)", "Monthly visit summary & priority WA support", "text"],
+    [".care-card:nth-child(2) .btn", "Ask About Care Business ↗", "text"],
+    [".care-note", '<strong>No mandatory subscription.</strong> Every website includes a <strong>30-day technical bug warranty</strong> after launch; afterwards one-off updates start at $15/request. Annual domain renewal (.com) is billed separately under client ownership.', "html"],
+
+    // FAQ
+    ["#faq .section-head .eyebrow", "FAQ", "text"],
+    ["#faq .section-head h2", 'Have Any <span class="gradient-text">Questions?</span>', "html"],
+    ["#faq .section-head p", "Common questions answered before kicking off your website.", "text"],
+    ["#jabo-faq details:nth-child(1) summary", "Will my website work smoothly on mobile phones?", "text"],
+    ["#jabo-faq details:nth-child(1) p", "Yes. Every website is designed mobile-first to adapt cleanly across phones, tablets, and desktops.", "text"],
+    ["#jabo-faq details:nth-child(2) summary", "Do I need to prepare my own domain and hosting?", "text"],
+    ["#jabo-faq details:nth-child(2) p", "We’ll review domain and hosting needs during consultation. Costs and ownership are transparently detailed in your proposal.", "text"],
+    ["#jabo-faq details:nth-child(3) summary", "How long does it take to build a website?", "text"],
+    ["#jabo-faq details:nth-child(3) p", "Timelines depend on page count, features, content readiness, and feedback speed. An exact estimate is shared before kickoff.", "text"],
+    ["#jabo-faq details:nth-child(4) summary", "Can I request revisions?", "text"],
+    ["#jabo-faq details:nth-child(4) p", "Of course. Revision rounds and scope are clearly defined in your chosen package or initial agreement.", "text"],
+    ["#jabo-faq details:nth-child(5) summary", "Can the website be expanded later?", "text"],
+    ["#jabo-faq details:nth-child(5) p", "Yes. Future pages, catalogs, or integrations can be added smoothly as your business grows.", "text"],
+    ["#jabo-faq details:nth-child(6) summary", "How do I get started?", "text"],
+    ["#jabo-faq details:nth-child(6) p", "Tap the WhatsApp consultation button, tell us about your business, and our team will recommend the right solution and quote.", "text"],
+
+    // Contact
+    ["#kontak .contact-info-col .eyebrow", "Contact", "text"],
+    ["#kontak .contact-info-col h2", 'Have a <span class="gradient-text">Question?</span>', "html"],
+    ["#kontak .contact-lead", "We’re happy to help! Reach out to the JABO team anytime for a relaxed, no-obligation chat about your website, landing page, or digital catalog.", "text"],
+    ["#kontak .contact-list > :nth-child(1) .contact-kicker", "Service Area", "text"],
+    ["#kontak .contact-list > :nth-child(1) strong", "Online · Worldwide", "text"],
+    ["#kontak .contact-list > :nth-child(1) span", "Remote digital studio — flexible kickoff & handover via WhatsApp or Zoom.", "text"],
+    ["#kontak .contact-list > :nth-child(2) .contact-kicker", "WhatsApp (Fast Reply)", "text"],
+    ["#kontak .contact-list > :nth-child(2) strong", "+62 821-1180-6456", "text"],
+    ["#kontak .contact-list > :nth-child(2) span", "Tap to start a free consultation chat.", "text"],
+    ["#kontak .contact-list > :nth-child(3) .contact-kicker", "Phone", "text"],
+    ["#kontak .contact-list > :nth-child(3) strong", "+62 821-1180-6456", "text"],
+    ["#kontak .contact-list > :nth-child(3) span", "Direct line to the JABO team.", "text"],
+    ["#kontak .contact-list > :nth-child(4) .contact-kicker", "Business Hours", "text"],
+    ["#kontak .contact-list > :nth-child(4) strong", "Flexible — Every Day (24/7)", "text"],
+    ["#kontak .contact-list > :nth-child(4) span", "Message us anytime across time zones; we reply as fast as possible.", "text"],
+    [".contact-trust span:nth-child(1)", "✓ Free Consultation", "text"],
+    [".contact-trust span:nth-child(2)", "✓ Flexible Any Time", "text"],
+    [".contact-trust span:nth-child(3)", "✓ 50/50 Safe Milestones", "text"],
+    [".contact-form-card h3", "Send a Message to WhatsApp", "text"],
+    [".contact-form-card .form-sub", "Share a few quick details — your message will open pre-filled in WhatsApp with JABO.", "text"],
+    ["label[for='cfNama']", "Your Name *", "text"],
+    ["#cfNama", "e.g. Alex", "placeholder"],
+    ["label[for='cfUsaha']", "Business Name (Optional)", "text"],
+    ["#cfUsaha", "e.g. Sunrise Coffee", "placeholder"],
+    ["label[for='cfKebutuhan']", "Service Needed", "text"],
+    ["#cfKebutuhan option:nth-child(1)", "Business / SME Landing Page", "text"],
+    ["#cfKebutuhan option:nth-child(2)", "Company Profile Website", "text"],
+    ["#cfKebutuhan option:nth-child(3)", "Product Catalog / Digital Menu", "text"],
+    ["#cfKebutuhan option:nth-child(4)", "Ready-to-Use Website Template", "text"],
+    ["#cfKebutuhan option:nth-child(5)", "JABO Care (Maintenance & Updates)", "text"],
+    ["#cfKebutuhan option:nth-child(6)", "Other Inquiry", "text"],
+    ["label[for='cfPesan']", "Tell Us About Your Project *", "text"],
+    ["#cfPesan", "e.g. I need a catalog website for my coffee shop — which package fits best?", "placeholder"],
+    [".contact-submit", "Send Message via WhatsApp ↗", "text"],
+    ["#cfNote", "Connects directly to WA +62 821-1180-6456 — free consultation.", "text"],
+
+    // Footer
+    [".footer .brand span[style]", ". Build Your Business Online", "text"],
+    [".footer-contact-links a[href='#layanan']", "Services", "text"],
+    [".footer-contact-links a[href='#portofolio']", "Portfolio", "text"],
+    [".footer-contact-links a[href='#harga']", "Pricing", "text"],
+    [".footer-contact-links a[href='#kontak']", "Contact", "text"],
+    [".footer-contact-links a.wa-link", "WA +62 821-1180-6456", "text"],
+    [".footer-inner > span:last-child", "© " + new Date().getFullYear() + " JABO · Flexible Online Studio (Worldwide).", "html"]
+  ];
+
+  // English metadata for portfolio modal & WA links
+  const PORTFOLIO_EN = {
+    "PPSPI": ["Organization & Company Profile", "National Leadership Board of the Indonesian Arts, Culture & Tourism Activists Association."],
+    "Bank Sampah Digital": ["Information System", "Digital Waste Bank web application for RW 06 Malaka Jaya."],
+    "Sanggar Tari Youtefa": ["Community Website", "Cultural dance studio website and event information hub."],
+    "Ruang Bangkit": ["Community & Education", "Community, business sharing, education, and collaboration platform."],
+    "Rumindo": ["Property Catalog", "Digital catalog for modular boarding houses and instant building solutions."],
+    "Inspektur Properti": ["Professional Services", "Independent property inspection service website."],
+    "Desain Siap Bangun": ["Digital Product Landing Page", "High-converting landing page for ready-to-build architectural blueprints."],
+    "Legal Kontraktor Sakti": ["Digital Product Landing Page", "Sales page for contractor legal documents and project administration kits."],
+    "Proposal Desain Bangunan": ["Service Landing Page", "Service offer page for architectural design planning proposals."],
+    "IBES Store": ["Catalog & E-Commerce Website", "Digital product catalog and business solutions store for Alusindo."]
+  };
+
+  // Simpan snapshot Bahasa Indonesia asli 1x saat halaman pertama dimuat
+  const ORIGINAL = EN_MAP.map(function (entry) {
+    const el = document.querySelector(entry[0]);
+    if (!el) return null;
+    if (entry[2] === "placeholder") return el.getAttribute("placeholder") || "";
+    return entry[2] === "html" ? el.innerHTML : el.textContent;
+  });
+  const ORIG_TITLE = document.title;
+
+  // Tandai data-category-en / data-description-en pada kartu portofolio
+  document.querySelectorAll(".portfolio-float-card").forEach(function (card) {
+    const name = card.dataset.project;
+    if (PORTFOLIO_EN[name]) {
+      card.dataset.categoryEn = PORTFOLIO_EN[name][0];
+      card.dataset.descriptionEn = PORTFOLIO_EN[name][1];
+    }
+  });
+
+  // Tandai data-plan-en pada tombol paket WA
+  const PLAN_EN_MAP = {
+    "Company Profile": "Company Profile (From $349)",
+    "Landing Page Penjualan": "Sales Landing Page",
+    "Website Katalog": "Catalog Website",
+    "Website Personal Brand": "Personal Brand Website",
+    "Website Properti & Proyek": "Property & Project Website",
+    "Landing Page Basic": "Landing Page Basic (From $149)",
+    "Website Advanced / Custom": "Custom Advanced Website",
+    "JABO Care Basic (Rp 149rb/bln)": "JABO Care Basic ($19/mo)",
+    "JABO Care Bisnis (Rp 299rb/bln)": "JABO Care Business ($39/mo)"
+  };
+  document.querySelectorAll(".wa-link[data-plan]").forEach(function (el) {
+    const p = el.dataset.plan;
+    if (PLAN_EN_MAP[p]) el.dataset.planEn = PLAN_EN_MAP[p];
+  });
+
+  window.applyJaboLang = function (lang) {
+    const isEn = lang === "en";
+    window.JABO_LANG = isEn ? "en" : "id";
+    document.documentElement.lang = window.JABO_LANG;
+    document.title = isEn ? "JABO — Professional Website & Digital Solutions Studio" : ORIG_TITLE;
+
+    EN_MAP.forEach(function (entry, i) {
+      const el = document.querySelector(entry[0]);
+      if (!el || ORIGINAL[i] === null) return;
+      const val = isEn ? entry[1] : ORIGINAL[i];
+      if (entry[2] === "placeholder") {
+        el.setAttribute("placeholder", val);
+      } else if (entry[2] === "html") {
+        el.innerHTML = val;
+      } else {
+        el.textContent = val;
+      }
+    });
+
+    // Update badge counter portofolio & label kategori kartu di halaman utama
+    document.querySelectorAll(".portfolio-float-card").forEach(function (card) {
+      const catEl = card.querySelector(".portfolio-card-meta small");
+      if (catEl) {
+        catEl.textContent = (isEn && card.dataset.categoryEn) ? card.dataset.categoryEn : (card.dataset.category || "");
+      }
+      if (card.dataset.project) {
+        card.setAttribute("aria-label", (isEn ? "View portfolio " : "Lihat portofolio ") + card.dataset.project);
+      }
+    });
+    const menuBtnEl = document.getElementById("menuBtn");
+    if (menuBtnEl) menuBtnEl.setAttribute("aria-label", isEn ? "Open menu" : "Buka menu");
+    const astroBtnEl = document.getElementById("astronautToggle");
+    if (astroBtnEl) astroBtnEl.setAttribute("aria-label", isEn ? "Open astronaut diary" : "Buka buku astronaut");
+    const countBadge = document.getElementById("portfolioCountBadge");
+    if (countBadge) {
+      const vis = document.querySelectorAll(".portfolio-float-card:not(.is-filtered-out)").length;
+      countBadge.textContent = vis + (isEn ? " Selected Works" : " Karya Pilihan");
+    }
+
+    // Update option values on select so WA message matches chosen language nicely
+    const optVals = isEn
+      ? ["Business / SME Landing Page", "Company Profile Website", "Product Catalog / Digital Menu", "Ready-to-Use Website Template", "JABO Care (Maintenance & Updates)", "Other Inquiry"]
+      : ["Landing Page Bisnis / UMKM", "Website Company Profile", "Katalog Produk / Menu Digital", "Template Website Siap Pakai", "JABO Care (Maintenance & Update)", "Konsultasi Lainnya"];
+    document.querySelectorAll("#cfKebutuhan option").forEach(function (opt, idx) {
+      if (optVals[idx]) opt.value = optVals[idx];
+    });
+
+    // Update tombol switch aktif
+    document.querySelectorAll("#langSwitch .lang-btn").forEach(function (btn) {
+      const active = btn.dataset.lang === window.JABO_LANG;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    // Sinkronkan semua link WhatsApp
+    if (typeof window.jaboRefreshWaLinks === "function") window.jaboRefreshWaLinks();
+    try { localStorage.setItem(LANG_KEY, window.JABO_LANG); } catch (e) {}
+  };
+
+  document.querySelectorAll("#langSwitch .lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const next = btn.dataset.lang;
+      window.applyJaboLang(next);
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", next);
+        window.history.replaceState({}, "", u.toString());
+      } catch (e) {}
+    });
+  });
+
+  // Priority: URL param (?lang=en / ?lang=id) -> saved localStorage -> default Indonesian
+  let initial = "id";
+  try {
+    const paramLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    if (paramLang === "en" || paramLang === "id") {
+      initial = paramLang;
+    } else {
+      const stored = localStorage.getItem(LANG_KEY);
+      if (stored === "en" || stored === "id") initial = stored;
+    }
+  } catch (e) {}
+  window.applyJaboLang(initial);
+})();
 </script>
 
 </body>
