@@ -1425,14 +1425,20 @@ body {
 .nav-actions .btn { white-space: nowrap; }
 .nav-actions { flex-shrink: 0; }
 
-@media (max-width: 1080px) and (min-width: 921px) {
-  .nav { gap: 16px; padding: 0 18px; }
-  .nav-links { gap: 18px; }
-  .nav-links a { font-size: 12.5px; }
-  .nav-actions .btn { padding: 10px 14px; font-size: 12.5px; }
+@media (max-width: 1240px) and (min-width: 961px) {
+  .nav { width: calc(100% - 28px); gap: 12px; padding: 0 16px; }
+  .brand { gap: 9px; }
+  .brand-logo { width: 44px; height: 44px; }
+  .brand-name { font-size: 22px; letter-spacing: 1.5px; }
+  .brand-description { font-size: 9.5px; letter-spacing: 1.4px; }
+  .brand-tagline { font-size: 8px; letter-spacing: .9px; }
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 12px; }
+  .nav-actions { gap: 8px; }
+  .nav-actions .btn { padding: 9px 12px; font-size: 12px; }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   html { scroll-padding-top: 96px; }
   .nav-wrap { top: 6px; padding: 5px 0; }
   .nav {
@@ -2009,6 +2015,44 @@ html, body {
   overflow-x: visible !important;
   padding: 0 4px !important;
 }
+.portfolio-filter-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, .24);
+  background: rgba(255, 255, 255, .05);
+  color: #dcd1ea;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.portfolio-filter-btn:hover {
+  border-color: rgba(192, 132, 252, .55);
+  background: rgba(168, 85, 247, .14);
+  color: #fff;
+}
+.portfolio-filter-btn span {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  color: #e9d5ff;
+}
+.portfolio-filter-btn.is-active {
+  background: linear-gradient(110deg, #9333ea, #c026d3 55%, #ec4899);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(168, 85, 247, .28);
+}
+.portfolio-filter-btn.is-active span {
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+}
 .portfolio-mobile-head {
   display: none !important;
 }
@@ -2019,14 +2063,15 @@ html, body {
   position: relative !important;
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  grid-auto-rows: 256px !important;
+  grid-auto-rows: auto !important;
+  align-items: stretch !important;
   align-content: start !important;
-  gap: 18px !important;
+  gap: 16px !important;
   min-height: 0 !important;
-  max-width: 1120px !important;
-  max-height: 556px !important; /* Pas 2 baris (256*2 + 18 + 26) */
+  max-width: 960px !important;
+  max-height: 752px !important; /* Pas 2 baris rasio 4:5 + judul + ruang peek scroll */
   margin: 0 auto !important;
-  padding: 10px 6px 16px !important;
+  padding: 10px 6px 20px !important;
   box-sizing: border-box !important;
   overflow-y: auto !important;
   overflow-x: hidden !important;
@@ -2102,13 +2147,18 @@ html, body {
 .portfolio-universe .portfolio-thumb-wrap {
   position: relative !important;
   width: 100% !important;
-  height: 164px !important;
-  flex: 0 0 164px !important;
+  aspect-ratio: 4 / 5 !important;
+  height: auto !important;
+  flex: 0 0 auto !important;
   margin: 0 !important;
   padding: 0 !important;
   border-radius: 0 !important;
   overflow: hidden !important;
   background: #0d0a1a !important;
+}
+.portfolio-universe .portfolio-thumb-wrap::before,
+.portfolio-universe .portfolio-thumb-wrap::after {
+  display: none !important;
 }
 .portfolio-universe .portfolio-thumb-wrap img {
   width: 100% !important;
@@ -2122,7 +2172,8 @@ html, body {
   transform: scale(1.05) !important;
 }
 .portfolio-universe .portfolio-card-meta {
-  padding: 12px 34px 12px 13px !important;
+  padding: 11px 36px 12px 12px !important;
+  min-height: 60px !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
@@ -2168,20 +2219,25 @@ html, body {
   text-align: center !important;
 }
 
-/* Tablet menengah (769px–1024px): tetap 4 kolom rapat */
+/* Tablet menengah (769px–1024px): tetap 4 kolom rapat rasio 4:5 */
 @media (max-width: 1024px) and (min-width: 769px) {
   .portfolio-universe {
     gap: 12px !important;
-    grid-auto-rows: 224px !important;
-    max-height: 492px !important;
+    grid-auto-rows: auto !important;
+    max-height: 690px !important;
   }
   .portfolio-universe .portfolio-thumb-wrap {
-    height: 138px !important;
-    flex-basis: 138px !important;
+    aspect-ratio: 4 / 5 !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+  }
+  .portfolio-universe .portfolio-card-meta {
+    min-height: 54px !important;
+    padding: 9px 30px 10px 10px !important;
   }
 }
 
-/* Ponsel (<= 768px): 3 kolom ke samping x 2 baris + vertical scroll */
+/* Ponsel (<= 768px): 3 kolom ke samping x 2 baris rasio 4:5 + vertical scroll */
 @media (max-width: 768px) {
   .portfolio-mobile-head {
     display: flex !important;
@@ -2208,10 +2264,10 @@ html, body {
   }
   .portfolio-universe {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    grid-auto-rows: 138px !important;
-    gap: 8px !important;
-    padding: 6px 2px 14px !important;
-    max-height: 304px !important; /* Pas 2 baris + fade halus bawah */
+    grid-auto-rows: auto !important;
+    gap: 9px !important;
+    padding: 6px 2px 18px !important;
+    max-height: 416px !important; /* Pas 2 baris rasio 4:5 + judul + fade halus bawah */
     border-radius: 0 !important;
   }
   .portfolio-universe::-webkit-scrollbar {
@@ -2232,18 +2288,22 @@ html, body {
     border-radius: 12px !important;
   }
   .portfolio-universe .portfolio-thumb-wrap {
-    height: 90px !important;
-    flex: 0 0 90px !important;
+    aspect-ratio: 4 / 5 !important;
+    height: auto !important;
+    flex: 0 0 auto !important;
+    padding-top: 0 !important;
+    border: 0 !important;
   }
   .portfolio-universe .portfolio-card-meta {
-    padding: 6px 6px !important;
+    padding: 7px 5px !important;
+    min-height: 40px !important;
     gap: 0 !important;
     align-items: center !important;
     justify-content: center !important;
     text-align: center !important;
   }
   .portfolio-universe .portfolio-card-meta strong {
-    font-size: 11px !important;
+    font-size: 10.5px !important;
     line-height: 1.2 !important;
     text-align: center !important;
   }
@@ -2263,7 +2323,8 @@ html, body {
 html[lang="en"] #promo { display: none; }
 .promo-section {
   position: relative;
-  padding: 46px 0 28px;
+  padding: 28px 0 28px;
+  scroll-margin-top: 0;
   z-index: 3;
 }
 .promo-card {
@@ -3876,18 +3937,73 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Priority: URL param (?lang=en / ?lang=id) -> saved localStorage -> default Indonesian
+  // Priority: URL param (?lang=en / ?lang=id) -> #promo hash defaults to ID -> saved localStorage -> default ID
   let initial = "id";
   try {
     const paramLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+    const isPromoHash = (window.location.hash || "").toLowerCase() === "#promo";
     if (paramLang === "en" || paramLang === "id") {
       initial = paramLang;
+    } else if (isPromoHash) {
+      initial = "id";
     } else {
       const stored = localStorage.getItem(LANG_KEY);
       if (stored === "en" || stored === "id") initial = stored;
     }
   } catch (e) {}
   window.applyJaboLang(initial);
+})();
+</script>
+
+<script>
+/* ====== DIRECT #promo LANDING FRAMING ====== */
+(function () {
+  function scrollToPromo(behavior) {
+    const section = document.getElementById("promo");
+    if (!section || window.getComputedStyle(section).display === "none") return;
+    const card = section.querySelector(".promo-card") || section;
+    card.classList.add("visible");
+    const navWrap = document.querySelector(".nav-wrap");
+    const navRect = navWrap ? navWrap.getBoundingClientRect() : null;
+    const navBottom = navRect ? navRect.bottom : 86;
+    const gap = window.innerWidth <= 680 ? 12 : 20;
+    const targetTop = Math.max(0, card.getBoundingClientRect().top + window.scrollY - (navBottom + gap));
+    window.scrollTo({ top: targetTop, behavior: behavior || "auto" });
+  }
+
+  function isPromoHash() {
+    return (window.location.hash || "").toLowerCase() === "#promo";
+  }
+
+  if (isPromoHash()) {
+    const card = document.querySelector("#promo .promo-card");
+    if (card) card.classList.add("visible");
+    let userScrolled = false;
+    const markUser = () => { userScrolled = true; };
+    window.addEventListener("wheel", markUser, { passive: true, once: true });
+    window.addEventListener("touchstart", markUser, { passive: true, once: true });
+    // Instant landing on DOMContentLoaded + after layout/fonts settle
+    const align = () => { if (!userScrolled && isPromoHash()) scrollToPromo("auto"); };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", align);
+    } else {
+      align();
+    }
+    requestAnimationFrame(() => requestAnimationFrame(align));
+    window.addEventListener("load", () => {
+      align();
+      setTimeout(align, 120);
+    });
+  }
+
+  window.addEventListener("hashchange", function () {
+    if (isPromoHash()) {
+      if (window.JABO_LANG === "en" && typeof window.applyJaboLang === "function") {
+        window.applyJaboLang("id");
+      }
+      requestAnimationFrame(() => scrollToPromo("smooth"));
+    }
+  });
 })();
 </script>
 
