@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jaboku.com/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/jabo-seo-cover.webp</image:loc>
+      <image:title>JABO - Jasa Bikin Online, Jasa Pembuatan Website Profesional</image:title>
+      <image:caption>JABO menyediakan jasa pembuatan website profesional, company profile, landing page, dan katalog online SEO friendly.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://jaboku.com/artikel/</loc>
@@ -17,41 +23,76 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/artikel/jabo-bagi-modal-usaha-10-juta-2027.webp</image:loc>
+      <image:title>JABO - Resolusi UMKM 2027: Cara Bagi Modal Rp 10 Juta Agar Bisnis Naik Kelas</image:title>
+      <image:caption>Karakter JABO menjelaskan simulasi pembagian modal usaha UMKM Rp 10 juta ke empat pos termasuk etalase online.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://jaboku.com/artikel/kenapa-pembeli-malas-tanya-harga-dm.html</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/artikel/jabo-kenapa-pembeli-malas-tanya-harga-dm.webp</image:loc>
+      <image:title>JABO - Kenapa Banyak Pembeli Malas Chat Harga DM Ya (Psikologi Pembeli Introvert)</image:title>
+      <image:caption>Karakter JABO menampilkan katalog harga digital yang jelas agar pembeli tidak sungkan bertanya.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://jaboku.com/artikel/kenapa-jasa-mahal-lebih-cepat-deal.html</loc>
     <lastmod>2027-01-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/artikel/jabo-kenapa-jasa-mahal-lebih-cepat-deal.webp</image:loc>
+      <image:title>JABO - Kenapa Jasa Rp 1,5 Juta Bisa Lebih Cepat Deal Dibanding Rp 500 Ribu</image:title>
+      <image:caption>Karakter JABO memperlihatkan presentasi portofolio profesional yang membuat klien cepat percaya.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://jaboku.com/artikel/desain-katalog-online-mudah-dibaca.html</loc>
     <lastmod>2027-01-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/artikel/jabo-desain-katalog-online-mudah-dibaca.webp</image:loc>
+      <image:title>JABO - Desain Etalase Online Ramah Mata: 5 Kesalahan yang Bikin Pengunjung Kabur</image:title>
+      <image:caption>Karakter JABO mengecek keterbacaan katalog digital mobile-first yang kontras dan nyaman di mata.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://jaboku.com/artikel/etalase-online-aktif-saat-libur.html</loc>
     <lastmod>2027-01-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/artikel/jabo-etalase-online-aktif-saat-libur.webp</image:loc>
+      <image:title>JABO - Toko Libur Tanggal Merah, Apakah Orderan Harus Ikut Libur?</image:title>
+      <image:caption>Karakter JABO bersama etalase online 24 jam yang tetap aktif menerima info dan booking saat libur.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://jaboku.com/artikel/followers-vs-pengunjung-google-umkm.html</loc>
     <lastmod>2027-01-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/artikel/jabo-followers-vs-pengunjung-google-umkm.webp</image:loc>
+      <image:title>JABO - 1.000 Followers Tapi Omzet Rp 0 vs 100 Pengunjung Google yang Siap Beli</image:title>
+      <image:caption>Karakter JABO menjelaskan perbandingan konversi followers media sosial dan pencari Google ber-niat beli.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://jaboku.com/artikel/link-bio-rusak-rugi-13-juta.html</loc>
     <lastmod>2027-01-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://jaboku.com/assets/artikel/jabo-link-bio-rusak-rugi-13-juta.webp</image:loc>
+      <image:title>JABO - Satu Link Bio atau Nomor WA Salah Pasang Bisa Buang Rp 13 Juta per Tahun</image:title>
+      <image:caption>Karakter JABO memperbaiki link bio rusak agar calon pelanggan dan potensi omzet tidak bocor.</image:caption>
+    </image:image>
   </url>
 </urlset>
