@@ -332,7 +332,21 @@
     /* pricing */
     .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;align-items:stretch}.price-card{position:relative;padding:27px 24px;border:1px solid var(--line);border-radius:18px;background:#130d1e}.price-card.featured{border-color:#bd70fa;box-shadow:0 0 0 1px #bd70fa33,0 20px 55px #8b5cf722;background:linear-gradient(155deg,#251337,#130d1e 55%)}.popular{position:absolute;top:-12px;right:20px;padding:5px 11px;border-radius:99px;background:linear-gradient(90deg,#9333ea,#db2777);font-size:10px;font-weight:800}.plan{color:#d4a9ff;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.price-card h3{font:700 23px 'Space Grotesk';margin:8px 0}.price-card>p{min-height:42px;color:var(--muted);font-size:12px}.price{font:700 29px 'Space Grotesk';margin:18px 0 4px}.price small{font:400 11px 'DM Sans';color:var(--muted)}.price-card ul{list-style:none;padding:15px 0 20px;margin:0;display:grid;gap:11px;border-top:1px solid var(--line)}.price-card li{font-size:12px;color:#ded4e9}.price-card li:before{content:'✓';color:#d8a7ff;margin-right:9px}.price-card .btn{width:100%;font-size:12px}.price-disclaimer{text-align:center;color:#9689a6;font-size:11px;margin-top:20px}
     /* FAQ + CTA */
-    .faq{max-width:800px;margin:auto;display:grid;gap:10px}.faq details{border:1px solid var(--line);border-radius:12px;background:#ffffff04;padding:17px 19px}.faq summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:'+';color:#d8a7ff;font-size:20px;line-height:1}.faq details[open] summary:after{content:'−'}.faq details p{font-size:13px;color:var(--muted);margin:13px 0 0}.final-cta{padding:65px 25px;border:1px solid #b36af755;border-radius:22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#9333ea55,transparent 65%),#160e24}.final-cta h2{font:700 clamp(30px,4vw,47px)/1.1 'Space Grotesk';letter-spacing:-.04em;max-width:750px;margin:17px auto}.final-cta p{color:var(--muted);max-width:620px;margin:0 auto 25px;font-size:14px}.footer{padding:35px 0 95px;border-top:1px solid var(--line);color:#9589a5;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}.footer .brand{color:white;font-size:18px}.mobile-cta{display:none}
+    .faq{max-width:800px;margin:auto;display:grid;gap:10px}.faq details{border:1px solid var(--line);border-radius:12px;background:#ffffff04;padding:17px 19px}.faq summary{cursor:pointer;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:'+';color:#d8a7ff;font-size:20px;line-height:1}.faq details[open] summary:after{content:'−'}.faq details p{font-size:13px;color:var(--muted);margin:13px 0 0}.final-cta{padding:65px 25px;border:1px solid #b36af755;border-radius:22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#9333ea55,transparent 65%),#160e24}.final-cta h2{font:700 clamp(30px,4vw,47px)/1.1 'Space Grotesk';letter-spacing:-.04em;max-width:750px;margin:17px auto}.final-cta p{color:var(--muted);max-width:620px;margin:0 auto 25px;font-size:14px}    .footer{position:relative;z-index:2;padding:48px 0 32px;border-top:1px solid var(--line);background:rgba(9,6,17,.90);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#b0a3c4;font-size:13px}
+    .footer-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.15fr;gap:30px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .footer-brand .brand{color:#fff;font-size:19px;margin-bottom:11px;display:inline-flex}
+    .footer-tagline{margin:0;color:#9f92b3;font-size:12.5px;line-height:1.65;max-width:290px}
+    .footer-col h4{margin:0 0 13px;font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#dfbdff}
+    .footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+    .footer-col a{color:#cfc4df;font-size:13px;transition:color .2s ease}
+    .footer-col a:hover{color:#fde68a}
+    .footer-wa-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.38);color:#86efac!important;font-weight:700;font-size:12.5px!important}
+    .footer-wa-pill:hover{background:rgba(34,197,94,.22);color:#bbf7d0!important}
+    .footer-meta{color:#9a8cae;font-size:12px;line-height:1.5}
+    .footer-bottom{padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:#8e81a3;font-size:12px}
+    @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:26px}.footer-brand{grid-column:1/-1}}
+    @media(max-width:680px){.footer{padding:36px 0 24px !important;text-align:center}.footer-grid{grid-template-columns:1fr 1fr;gap:22px 16px;text-align:center;justify-items:center}.footer-brand{grid-column:1/-1;display:flex;flex-direction:column;align-items:center}.footer-tagline{margin:0 auto;text-align:center}.footer-col{text-align:center}.footer-col ul{justify-items:center}.footer-contact-col{grid-column:1/-1;width:100%;padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}.footer-bottom{flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;padding-top:16px}}
+    .mobile-cta{display:none}
     .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
     @media(max-width:900px){.hero-grid{gap:28px}.cards{grid-template-columns:repeat(2,1fr)}.pricing-grid{grid-template-columns:1fr 1fr}.price-card:last-child{grid-column:1/-1}.process{grid-template-columns:repeat(2,1fr)}.nav-links{gap:15px}.nav-links a{font-size:12px}}
     @media(max-width:680px){.container{width:min(100% - 32px,var(--max))}.section{padding:72px 0}.nav{height:66px}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px 22px;background:#100b1b;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-actions>.btn{display:none}.menu-btn{display:block}.hero{padding:65px 0 60px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:45px}.hero-copy>p{font-size:15px}.hero-visual{margin:12px 5px 0}.browser{transform:none}.site-preview{min-height:290px}.preview-content{padding-top:35px}.preview-content h3{font-size:26px}.float-card{right:-8px;bottom:15px}.proof-inner{gap:15px}.cards{grid-template-columns:1fr}.problem-grid{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.portfolio-grid{grid-template-columns:1fr}.pricing-grid{grid-template-columns:1fr}.price-card:last-child{grid-column:auto}.section-head{margin-bottom:32px}.mobile-cta{display:flex;position:fixed;z-index:60;left:12px;right:12px;bottom:12px;padding:8px;border:1px solid #ffffff20;border-radius:15px;background:rgba(17,10,28,.92);backdrop-filter:blur(15px);box-shadow:0 12px 40px #0009}.mobile-cta .btn{width:100%;padding:13px}.footer{padding-bottom:100px}.footer-inner{align-items:flex-start;flex-direction:column}}
@@ -3277,20 +3291,47 @@ html[lang="en"] #promo { display: none; }
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <a class="brand" href="#home"><span class="brand-mark">✦</span>JABO<span style="color:#c084fc">. Jasa Bikin Online Bisnismu</span></a>
-      <div class="footer-contact-links">
-        <a href="#layanan">Layanan</a>
-        <a href="#portofolio">Portofolio</a>
-        <a href="/artikel/">Artikel</a>
-        <a href="/kota/">Area Kota</a>
-        <a href="/katalog.html">Katalog</a>
-        <a href="/company-profile.html">Company Profile</a>
-        <a href="#harga">Harga</a>
-        <a href="#kontak">Kontak</a>
-        <a class="wa-link" href="https://wa.me/6282111806456" target="_blank" rel="noopener noreferrer">WA 0821-1180-6456</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#home"><span class="brand-mark">✦</span>JABO</a>
+          <p class="footer-tagline" id="footerTagline">Jasa pembuatan website profesional, company profile, landing page, dan katalog online untuk UMKM &amp; perusahaan.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footerColNav">Menu Utama</h4>
+          <ul>
+            <li><a href="#layanan">Layanan</a></li>
+            <li><a href="#portofolio">Portofolio</a></li>
+            <li><a href="#harga">Harga</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 id="footerColMore">Jelajahi</h4>
+          <ul>
+            <li><a href="/katalog.html">Katalog</a></li>
+            <li><a href="/company-profile.html">Company Profile</a></li>
+            <li><a href="/artikel/">Artikel</a></li>
+            <li><a href="/kota/">Area Kota</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-col">
+          <h4 id="footerColContact">Hubungi Kami</h4>
+          <ul>
+            <li><a class="footer-wa-pill wa-link" href="https://wa.me/6282111806456" target="_blank" rel="noopener noreferrer">WA 0821-1180-6456 ↗</a></li>
+            <li class="footer-meta" id="footerAreaMeta">Online · Seluruh Indonesia</li>
+            <li class="footer-meta" id="footerHoursMeta">Fleksibel — Setiap Hari</li>
+          </ul>
+        </div>
       </div>
-      <span>© <span id="year"></span> JABO · Layanan Online Fleksibel (Setiap Hari).</span>
+
+      <div class="footer-bottom">
+        <span id="footerCopy">© <span id="year"></span> JABO · Layanan Online Fleksibel (Setiap Hari).</span>
+        <span>jaboku.com</span>
+      </div>
     </div>
   </footer>
   <div class="mobile-cta"><a class="btn btn-primary wa-link" href="#kontak">Konsultasi Gratis via WhatsApp ↗</a></div>
@@ -3988,17 +4029,22 @@ document.addEventListener("DOMContentLoaded", function () {
     ["#cfNote", "Connects directly to WA +62 821-1180-6456 — free consultation.", "text"],
 
     // Footer
-    [".footer .brand span[style]", ". Build Your Business Online", "text"],
-    [".footer-contact-links a[href='#layanan']", "Services", "text"],
-    [".footer-contact-links a[href='#portofolio']", "Portfolio", "text"],
-    [".footer-contact-links a[href='/artikel/']", "Articles", "text"],
-    [".footer-contact-links a[href='/kota/']", "Cities", "text"],
-    [".footer-contact-links a[href='/katalog.html']", "Catalog", "text"],
-    [".footer-contact-links a[href='/company-profile.html']", "Company Profile", "text"],
-    [".footer-contact-links a[href='#harga']", "Pricing", "text"],
-    [".footer-contact-links a[href='#kontak']", "Contact", "text"],
-    [".footer-contact-links a.wa-link", "WA +62 821-1180-6456", "text"],
-    [".footer-inner > span:last-child", "© " + new Date().getFullYear() + " JABO · Flexible Online Studio (Worldwide).", "html"]
+    ["#footerTagline", "Professional website development, company profiles, landing pages, and digital catalogs for SMEs and businesses.", "text"],
+    ["#footerColNav", "Main Menu", "text"],
+    ["#footerColMore", "Explore", "text"],
+    ["#footerColContact", "Contact Us", "text"],
+    ["#footerAreaMeta", "Online · Worldwide", "text"],
+    ["#footerHoursMeta", "Flexible — Every Day", "text"],
+    [".footer a[href='#layanan']", "Services", "text"],
+    [".footer a[href='#portofolio']", "Portfolio", "text"],
+    [".footer a[href='#harga']", "Pricing", "text"],
+    [".footer a[href='#kontak']", "Contact", "text"],
+    [".footer a[href='/katalog.html']", "Catalog", "text"],
+    [".footer a[href='/company-profile.html']", "Company Profile", "text"],
+    [".footer a[href='/artikel/']", "Articles", "text"],
+    [".footer a[href='/kota/']", "Cities", "text"],
+    [".footer a.wa-link", "WA +62 821-1180-6456 ↗", "text"],
+    ["#footerCopy", "© " + new Date().getFullYear() + " JABO · Flexible Online Studio (Worldwide).", "html"]
   ];
 
   // English metadata for portfolio modal & WA links
